@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "project_name": "demo_project",
+    "profile_name": "demo_profile",
+    "adapter_type": "postgres",
+    "target_name": "dev",
+    "target_schema": "public",
+    "target_database": "demo_db"
+  },
+  "semantic_models": {
+    "semantic_model.demo.transactions": {
+      "name": "transactions",
+      "model": "ref('transactions')",
+      "description": "Transactions",
+      "entities": [],
+      "measures": [],
+      "dimensions": [],
+      "defaults": {},
+      "original_file_path": "models/sales_model/transactions.yml"
+    }
+  },
+  "metrics": {
+    "metric.demo.transactions": {
+      "name": "transactions",
+      "type": "simple",
+      "type_params": {
+        "measure": "transactions"
+      },
+      "original_file_path": "models/sales_model/metrics.yml"
+    }
+  },
+  "saved_queries": {
+    "saved_query.demo.q1": {
+      "name": "q1",
+      "original_file_path": "models/sales_model/saved_queries.yml"
+    }
+  },
+  "project_configuration": {
+    "time_spines": [
+      {
+        "name": "time_spine",
+        "time_spine": {
+          "start": "2020-01-01",
+          "end": "2020-01-02"
+        },
+        "original_file_path": "models/_models.yml"
+      }
+    ]
+  }
+}

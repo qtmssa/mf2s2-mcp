@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mf2s2"
+version = "0.1.0"
+description = "Convert MetricFlow metric definitions and import into Supersonic."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "fastmcp",
+  "httpx>=0.27",
+  "jinja2>=3.1",
+  "dbt-semantic-interfaces>=0.9.4",
+  "jsonschema>=4.22",
+  "pycryptodome>=3.20",
+  "PyYAML>=6.0",
+]
+
+[project.scripts]
+mf2s2 = "mf2s2.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["msi_pydantic_shim"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"mf2s2.metricflow" = ["schemas/dbt/manifest/*.json"]
