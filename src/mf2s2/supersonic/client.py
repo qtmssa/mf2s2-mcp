@@ -136,6 +136,21 @@ class SupersonicClient:
     def delete_dataset(self, dataset_id: int) -> None:
         self._delete(f"/api/semantic/dataSet/{dataset_id}")
 
+    def list_model_relas(self, domain_id: int) -> list[dict[str, Any]]:
+        return self._get_list(
+            "/api/semantic/modelRela/list",
+            params={"domainId": domain_id},
+        )
+
+    def create_model_rela(self, payload: dict[str, Any]) -> dict[str, Any]:
+        return self._post("/api/semantic/modelRela", payload)
+
+    def update_model_rela(self, payload: dict[str, Any]) -> dict[str, Any]:
+        return self._put("/api/semantic/modelRela", payload)
+
+    def delete_model_rela(self, rela_id: int) -> None:
+        self._delete(f"/api/semantic/modelRela/{rela_id}")
+
     def list_databases(self) -> list[dict[str, Any]]:
         return self._get_list("/api/semantic/database/getDatabaseList")
 

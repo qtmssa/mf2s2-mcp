@@ -1,16 +1,24 @@
 from __future__ import annotations
 
 from pathlib import Path
+from zipfile import ZipFile
 
 import httpx
 import pytest
 
 from fastmcp.exceptions import ToolError
 from mf2s2.mcp_server import (
+    _build_existing_project_candidates,
     _build_inbox_paths,
+    _build_metricflow_project_relaxed,
+    _collect_nonstandard_import_warnings,
+    _collect_domain_impact_summary,
     _download_with_retry,
     _ensure_local_file,
     _extract_project_version,
+    _load_dbt_configs_from_zip,
+    _persist_restore_snapshot,
+    _resolve_restore_snapshot_paths,
 )
 
 
@@ -24,7 +32,7 @@ def test_build_inbox_paths() -> None:
         None.
     """
     base = Path("inbox")
-    base_dir, manifest_dir, semantic_dir, design_dir = _build_inbox_paths(
+    base_dir, manifest_dir, semantic_dir, design_dir, dbt_dir = _build_inbox_paths(
         base,
         "20260221",
         "proj",
@@ -34,6 +42,36 @@ def test_build_inbox_paths() -> None:
     assert manifest_dir == base_dir / "manifest"
     assert semantic_dir == base_dir / "semantic_manifest"
     assert design_dir == base_dir / "design_doc"
+    assert dbt_dir == base_dir / "dbt_project"
+
+
+def test_load_dbt_configs_from_zip(tmp_path: Path) -> None:
+    """验证可从 ZIP 读取 dbt_project.yml 与 profiles.yml。"""
+    zip_path = tmp_path / "dbt_project.zip"
+    with ZipFile(zip_path, "w") as zip_file:
+        zip_file.writestr(
+            "project/dbt_project.yml",
+            "name: sales_analysis\nprofile: default\n",
+        )
+        zip_file.writestr(
+            "project/profiles.yml",
+            "default:\n  target: dev\n  outputs:\n    dev:\n      type: postgres\n      host: localhost\n",
+        )
+
+    dbt_project, profiles = _load_dbt_configs_from_zip(zip_path)
+    assert dbt_project["name"] == "sales_analysis"
+    assert dbt_project["profile"] == "default"
+    assert "default" in profiles
+
+
+def test_load_dbt_configs_from_zip_missing_profiles(tmp_path: Path) -> None:
+    """验证 ZIP 缺少 profiles.yml 时报错。"""
+    zip_path = tmp_path / "dbt_project.zip"
+    with ZipFile(zip_path, "w") as zip_file:
+        zip_file.writestr("dbt_project.yml", "name: sales_analysis\nprofile: default\n")
+
+    with pytest.raises(ToolError):
+        _load_dbt_configs_from_zip(zip_path)
 
 
 def test_extract_project_version() -> None:
@@ -102,3 +140,202 @@ def test_download_with_retry_retries(monkeypatch: pytest.MonkeyPatch, tmp_path: 
     assert target.name == "manifest.json"
     assert target.read_bytes() == b"ok"
     assert calls["count"] == 3
+
+
+def test_build_existing_project_candidates_strong_match() -> None:
+    domains = [
+        {"id": 1, "name": "other", "bizName": "other"},
+        {"id": 2, "name": "adventureworks_sales_analysis", "bizName": "awsa"},
+        {"id": 3, "name": "demo", "bizName": "mf_tutorial_project"},
+    ]
+    class DummyProject:
+        name = "adventureworks_sales_analysis"
+        semantic_models: list[dict[str, str]] = []
+        metrics: list[dict[str, str]] = []
+
+    class DummyClient:
+        def list_models(self, domain_id: int) -> list[dict[str, int]]:
+            return []
+
+        def list_metrics(self, model_id: int) -> list[dict[str, int]]:
+            return []
+
+    candidates = _build_existing_project_candidates(  # type: ignore[arg-type]
+        DummyProject(),
+        domains,
+        DummyClient(),  # type: ignore[arg-type]
+    )
+    assert candidates
+    assert candidates[0]["domain_id"] == 2
+    assert candidates[0]["match_level"] == "strong"
+
+
+def test_build_existing_project_candidates_medium_overlap_match() -> None:
+    class DummyProject:
+        name = "new_project_v2"
+        semantic_models = [{"name": "sales_model"}, {"name": "customer_model"}]
+        metrics = [{"name": "total_sales"}, {"name": "customer_count"}]
+
+    domains = [
+        {"id": 11, "name": "legacy_project", "bizName": "legacy_project"},
+        {"id": 12, "name": "new_project_old", "bizName": "new_project_old"},
+    ]
+
+    class DummyClient:
+        def list_models(self, domain_id: int) -> list[dict[str, object]]:
+            if domain_id == 11:
+                return [{"id": 1, "name": "other_model", "bizName": "other_model"}]
+            return [
+                {"id": 21, "name": "sales_model", "bizName": "sales_model"},
+                {"id": 22, "name": "customer_model", "bizName": "customer_model"},
+            ]
+
+        def list_metrics(self, model_id: int) -> list[dict[str, object]]:
+            if model_id == 21:
+                return [{"id": 101, "name": "total_sales", "bizName": "total_sales"}]
+            if model_id == 22:
+                return [{"id": 102, "name": "customer_count", "bizName": "customer_count"}]
+            return []
+
+    candidates = _build_existing_project_candidates(  # type: ignore[arg-type]
+        DummyProject(),
+        domains,
+        DummyClient(),  # type: ignore[arg-type]
+    )
+    assert candidates
+    assert candidates[0]["domain_id"] == 12
+    assert candidates[0]["match_level"] == "medium"
+
+
+def test_build_existing_project_candidates_warn_on_probe_failure() -> None:
+    class DummyProject:
+        name = "new_project_v2"
+        semantic_models = [{"name": "sales_model"}]
+        metrics = [{"name": "total_sales"}]
+
+    domains = [{"id": 11, "name": "legacy_project", "bizName": "legacy_project"}]
+    warnings: list[str] = []
+
+    class DummyClient:
+        def list_models(self, domain_id: int) -> list[dict[str, object]]:
+            raise RuntimeError("domain probe failed")
+
+        def list_metrics(self, model_id: int) -> list[dict[str, object]]:
+            return []
+
+    _build_existing_project_candidates(  # type: ignore[arg-type]
+        DummyProject(),
+        domains,
+        DummyClient(),  # type: ignore[arg-type]
+        warn=warnings.append,
+    )
+    assert warnings
+    assert "弱匹配" in warnings[0]
+
+
+def test_collect_domain_impact_summary() -> None:
+    class DummyClient:
+        def list_models(self, domain_id: int) -> list[dict[str, int]]:
+            assert domain_id == 99
+            return [{"id": 10}, {"id": 20}]
+
+        def list_metrics(self, model_id: int) -> list[dict[str, int]]:
+            if model_id == 10:
+                return [{"id": 1}, {"id": 2}]
+            return [{"id": 3}]
+
+        def list_dimensions(self, model_id: int) -> list[dict[str, int]]:
+            if model_id == 10:
+                return [{"id": 101}]
+            return [{"id": 201}, {"id": 202}]
+
+        def list_datasets(self, domain_id: int) -> list[dict[str, int]]:
+            assert domain_id == 99
+            return [{"id": 301}]
+
+    summary = _collect_domain_impact_summary(DummyClient(), 99)  # type: ignore[arg-type]
+    assert summary == {
+        "models": 2,
+        "metrics": 3,
+        "dimensions": 3,
+        "datasets": 1,
+    }
+
+
+def test_build_metricflow_project_relaxed_without_strict_metadata(tmp_path: Path) -> None:
+    manifest_path = tmp_path / "manifest.json"
+    semantic_manifest_path = tmp_path / "semantic_manifest.json"
+    manifest_path.write_text(
+        '{"metadata":{"project_name":"rollback_demo"},"semantic_models":[],"metrics":[]}',
+        encoding="utf-8",
+    )
+    semantic_manifest_path.write_text(
+        '{"semantic_models":[],"metrics":[],"saved_queries":[],"project_configuration":{"time_spines":[]}}',
+        encoding="utf-8",
+    )
+
+    project = _build_metricflow_project_relaxed(manifest_path, semantic_manifest_path)
+    assert project.name == "rollback_demo"
+    assert project.semantic_models == []
+    assert project.metrics == []
+
+
+def test_collect_nonstandard_import_warnings() -> None:
+    class DummyProject:
+        semantic_models = [
+            {
+                "name": "订单（事实）",
+                "entities": [{"name": "order_id"}],
+                "dimensions": [{"name": "order_id", "label": "订单（主键）"}],
+                "measures": [{"name": "amount", "label": "金额(元)"}],
+            }
+        ]
+        metrics = [{"name": "total_sales", "label": "总销售额（含税）"}]
+
+    warnings = _collect_nonstandard_import_warnings(DummyProject())  # type: ignore[arg-type]
+    assert len(warnings) == 2
+    assert "identifier" in warnings[0]
+    assert "禁止字符" in warnings[1]
+
+
+def test_resolve_restore_snapshot_paths_auto_latest(tmp_path: Path) -> None:
+    snapshot_root = tmp_path / "_restore_snapshots"
+    project_name = "adventureworks_sales_analysis"
+    old_dir = snapshot_root / project_name / "20260227100000_000001"
+    new_dir = snapshot_root / project_name / "20260227110000_000001"
+    old_dir.mkdir(parents=True, exist_ok=True)
+    new_dir.mkdir(parents=True, exist_ok=True)
+    (old_dir / "manifest.json").write_text("{}", encoding="utf-8")
+    (old_dir / "semantic_manifest.json").write_text("{}", encoding="utf-8")
+    (new_dir / "manifest.json").write_text("{}", encoding="utf-8")
+    (new_dir / "semantic_manifest.json").write_text("{}", encoding="utf-8")
+
+    resolved_dir, manifest_path, semantic_path = _resolve_restore_snapshot_paths(
+        snapshot_root,
+        project_name,
+    )
+    assert resolved_dir == new_dir
+    assert manifest_path == new_dir / "manifest.json"
+    assert semantic_path == new_dir / "semantic_manifest.json"
+
+
+def test_persist_restore_snapshot(tmp_path: Path) -> None:
+    snapshot_root = tmp_path / "_restore_snapshots"
+    manifest_path = tmp_path / "manifest.json"
+    semantic_path = tmp_path / "semantic_manifest.json"
+    snapshot_sidecar = tmp_path / "supersonic_snapshot.json"
+    manifest_path.write_text('{"metadata":{"project_name":"demo"}}', encoding="utf-8")
+    semantic_path.write_text('{"semantic_models":[],"metrics":[]}', encoding="utf-8")
+    snapshot_sidecar.write_text('{"version":1,"datasets":[],"model_relas":[]}', encoding="utf-8")
+
+    saved_dir = _persist_restore_snapshot(
+        snapshot_root,
+        "demo_project",
+        manifest_path,
+        semantic_path,
+    )
+
+    assert saved_dir.exists()
+    assert (saved_dir / "manifest.json").exists()
+    assert (saved_dir / "semantic_manifest.json").exists()
+    assert (saved_dir / "supersonic_snapshot.json").exists()

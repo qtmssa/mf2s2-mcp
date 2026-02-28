@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
+import re
 from typing import Any
 
 from .metricflow.manifest import MetricFlowProject
@@ -15,6 +16,15 @@ def biz_name(value: str) -> str:
         .replace("/", "_")
         .lower()
     )
+
+
+def dimension_biz_name(model_name: str, field_name: str) -> str:
+    """生成主题域内稳定且唯一的维度 bizName。"""
+    model_key = biz_name(model_name)
+    field_key = biz_name(field_name)
+    if model_key and field_key:
+        return f"{model_key}__{field_key}"
+    return field_key or model_key
 
 
 def _lower(value: str | None) -> str:
@@ -48,6 +58,18 @@ _DESCRIPTION_KEYS = (
     "field_description",
 )
 
+_CHINESE_NAME_KEYS = (
+    "name_zh",
+    "biz_name_zh",
+    "display_name_zh",
+    "label_zh",
+    "cn_name",
+    "chinese_name",
+)
+
+_CJK_RE = re.compile(r"[\u4e00-\u9fff]")
+_FORBIDDEN_NAME_CHARS_RE = re.compile(r"[()（）]")
+
 
 def _pick_text(item: dict[str, Any], keys: tuple[str, ...]) -> str:
     for key in keys:
@@ -57,10 +79,53 @@ def _pick_text(item: dict[str, Any], keys: tuple[str, ...]) -> str:
     return ""
 
 
+def _contains_cjk(value: str) -> bool:
+    return bool(_CJK_RE.search(value))
+
+
+def _pick_metadata_text(item: dict[str, Any], keys: tuple[str, ...]) -> str:
+    metadata = item.get("metadata")
+    if isinstance(metadata, dict):
+        value = _pick_text(metadata, keys)
+        if value:
+            return value
+    config = item.get("config")
+    if isinstance(config, dict):
+        meta = config.get("meta")
+        if isinstance(meta, dict):
+            value = _pick_text(meta, keys)
+            if value:
+                return value
+    return ""
+
+
 def _pick_item_display_name(item: dict[str, Any], fallback: str) -> str:
-    display = _pick_text(item, _DISPLAY_NAME_KEYS)
-    if display:
-        return display
+    # label > description > title > name
+    # 检查 label（包括 metadata 中的 label）
+    label = _pick_text(item, ("label",))
+    if label:
+        return label
+    label = _pick_metadata_text(item, ("label",))
+    if label:
+        return label
+
+    # 检查 description（包括 metadata 中的 description）
+    description = _pick_text(item, ("description",))
+    if description:
+        return description
+    description = _pick_metadata_text(item, ("description",))
+    if description:
+        return description
+
+    # 检查 title（包括 metadata 中的 title）
+    title = _pick_text(item, ("title",))
+    if title:
+        return title
+    title = _pick_metadata_text(item, ("title",))
+    if title:
+        return title
+
+    # 回退到 name 字段
     name = item.get("name")
     if isinstance(name, str) and name.strip():
         return name.strip()
@@ -68,14 +133,79 @@ def _pick_item_display_name(item: dict[str, Any], fallback: str) -> str:
 
 
 def _pick_item_description(item: dict[str, Any], fallback: str = "") -> str:
+    # 优先取 description 字段
     description = _pick_text(item, _DESCRIPTION_KEYS)
     if description:
         return description
+
+    # 回退策略：检查 metadata 中的 description
+    description = _pick_metadata_text(item, _DESCRIPTION_KEYS)
+    if description:
+        return description
+
+    # 进一步回退：尝试 label 和 title 作为描述
+    label = _pick_text(item, ("label",))
+    if label:
+        return label
+    label = _pick_metadata_text(item, ("label",))
+    if label:
+        return label
+
+    title = _pick_text(item, ("title",))
+    if title:
+        return title
+    title = _pick_metadata_text(item, ("title",))
+    if title:
+        return title
+
+    # 最后回退到调用方提供的 fallback
     return fallback
 
 
 def _pick_item_owner(item: dict[str, Any]) -> str:
     return _pick_text(item, ("owner", "maintainer"))
+
+
+def sanitize_supersonic_name(value: str, fallback: str | None = None) -> str:
+    """清理 Supersonic 不允许的名称字符，优先保留中文可读性。"""
+
+    def _clean(raw: str) -> str:
+        cleaned = _FORBIDDEN_NAME_CHARS_RE.sub(" ", raw.strip())
+        cleaned = re.sub(r"\s+", " ", cleaned).strip()
+        return cleaned
+
+    cleaned = _clean(value)
+    if cleaned:
+        return cleaned
+    if fallback:
+        fallback_cleaned = _clean(fallback)
+        if fallback_cleaned:
+            return fallback_cleaned
+    return value.strip() or (fallback or "")
+
+
+def _pick_ref_name(value: Any) -> str:
+    if isinstance(value, str):
+        return value
+    if isinstance(value, dict):
+        for key in ("name", "bizName", "alias"):
+            candidate = value.get(key)
+            if isinstance(candidate, str) and candidate:
+                return candidate
+    return ""
+
+
+def _pick_sql_text(value: Any) -> str | None:
+    if value is None:
+        return None
+    if isinstance(value, str):
+        return value
+    if isinstance(value, dict):
+        for key in ("where_sql_template", "sql", "expr", "value"):
+            candidate = value.get(key)
+            if isinstance(candidate, str):
+                return candidate
+    return str(value)
 
 
 _SUPPORTED_DB_TYPES: set[str] = {
@@ -245,8 +375,32 @@ def map_profile_to_database(
     if not url and host and port and database:
         url = f"jdbc:{db_type}://{host}:{port}/{database}"
 
+    # 从 output 和 resolved_profile 中提取 label 和 description
+    output_label = output.get("label")
+    output_description = output.get("description")
+    profile_label = resolved_profile.get("label") if isinstance(resolved_profile, dict) else None
+    profile_description = resolved_profile.get("description") if isinstance(resolved_profile, dict) else None
+
+    # 确定显示名称：output.label > profile.label > 现有的 name 逻辑
+    display_name = name  # 现有的 name 已经经过处理（可能来自 output.name、project_name 或 database）
+    if isinstance(output_label, str) and output_label.strip():
+        display_name = output_label.strip()
+    elif isinstance(profile_label, str) and profile_label.strip():
+        display_name = profile_label.strip()
+
+    # 确定描述：output.description > profile.description > output.label > profile.label > 默认描述
+    db_description = f"MetricFlow import ({display_name})"
+    if isinstance(output_description, str) and output_description.strip():
+        db_description = output_description.strip()
+    elif isinstance(profile_description, str) and profile_description.strip():
+        db_description = profile_description.strip()
+    elif isinstance(output_label, str) and output_label.strip():
+        db_description = output_label.strip()
+    elif isinstance(profile_label, str) and profile_label.strip():
+        db_description = profile_label.strip()
+
     return {
-        "name": name,
+        "name": display_name,
         "type": db_type,
         "databaseType": db_type,
         "host": host,
@@ -256,16 +410,46 @@ def map_profile_to_database(
         "database": database,
         "schema": schema,
         "url": url,
-        "description": f"MetricFlow import ({name})",
+        "description": db_description,
     }
 
 
 def map_domain_req(project: MetricFlowProject) -> dict[str, Any]:
-    name = project.name
+    # 从 dbt_project 中提取显示名称，优先级：label > description > title > project.name
+    dbt_project = project.dbt_project or {}
+
+    # 获取候选字段
+    label = dbt_project.get("label")
+    description = dbt_project.get("description")
+    title = dbt_project.get("title")
+    project_name = project.name
+
+    # 确定显示名称
+    display_name = ""
+    if isinstance(label, str) and label.strip():
+        display_name = label.strip()
+    elif isinstance(description, str) and description.strip():
+        display_name = description.strip()
+    elif isinstance(title, str) and title.strip():
+        display_name = title.strip()
+    else:
+        display_name = project_name
+
+    # 确定描述，优先级：description > label > title > 默认描述
+    domain_description = ""
+    if isinstance(description, str) and description.strip():
+        domain_description = description.strip()
+    elif isinstance(label, str) and label.strip():
+        domain_description = label.strip()
+    elif isinstance(title, str) and title.strip():
+        domain_description = title.strip()
+    else:
+        domain_description = f"MetricFlow domain for {project_name}"
+
     return {
-        "name": name,
-        "bizName": biz_name(name),
-        "description": f"MetricFlow domain for {name}",
+        "name": display_name,
+        "bizName": biz_name(project_name),  # bizName 保持基于 project.name 的稳定性
+        "description": domain_description,
         "isOpen": 1,
     }
 
@@ -281,24 +465,37 @@ def map_model_req(
 ) -> dict[str, Any]:
     db_type = normalize_db_type(db_type)
     model_name = model.name
-    display_name = _pick_model_display_name(model)
+    display_name = sanitize_supersonic_name(_pick_model_display_name(model), model_name)
     model_description = _pick_model_description(model)
     table_name = _clean_ref(model.model_ref or model.name)
     raw_db = str(profile_map.get("database") or "")
     db_name = _derive_db_name(db_type, raw_db)
     table_query = f"{db_name}.{table_name}" if db_name else table_name
     agg_time = model.defaults.get("agg_time_dimension")
+    dimension_raw_names = {
+        str(dimension.get("name") or "")
+        for dimension in model.dimensions
+        if isinstance(dimension, dict) and str(dimension.get("name") or "")
+    }
 
     identifiers = []
     for entity in model.entities:
         if not isinstance(entity, dict):
             continue
+        raw_identifier = str(entity.get("expr") or entity.get("name") or "")
+        if not raw_identifier:
+            continue
+        # 同名字段已在 dimensions 中定义时，不再重复作为 identifier 传入，
+        # 避免 Supersonic 将其视为重复维度字段名。
+        if raw_identifier in dimension_raw_names:
+            continue
         identifier = {
-            "name": entity.get("name"),
-            "bizName": entity.get("expr") or entity.get("name"),
+            "name": entity.get("name") or raw_identifier,
+            "bizName": dimension_biz_name(model_name, raw_identifier),
             "type": _lower(entity.get("type") or ""),
-            "isCreateDimension": 1,
-            "fieldName": entity.get("expr") or entity.get("name"),
+            # 标识字段保留语义，不自动创建维度，避免与同名 dimension 冲突。
+            "isCreateDimension": 0,
+            "fieldName": raw_identifier,
         }
         identifiers.append(identifier)
 
@@ -307,7 +504,7 @@ def map_model_req(
         if not isinstance(dimension, dict):
             continue
         raw_name = str(dimension.get("name") or "")
-        display_name = _pick_item_display_name(dimension, raw_name)
+        display_name = sanitize_supersonic_name(_pick_item_display_name(dimension, raw_name), raw_name)
         description = _pick_item_description(dimension, display_name)
         owner = _pick_item_owner(dimension)
         if owner and owner not in description:
@@ -328,7 +525,7 @@ def map_model_req(
         dimensions.append(
             {
                 "name": display_name,
-                "bizName": raw_name,
+                "bizName": dimension_biz_name(model_name, raw_name),
                 "type": sup_type,
                 "expr": dimension.get("expr") or raw_name,
                 "dateFormat": date_format,
@@ -344,7 +541,7 @@ def map_model_req(
         if not isinstance(measure, dict):
             continue
         raw_name = str(measure.get("name") or "")
-        display_name = _pick_item_display_name(measure, raw_name)
+        display_name = sanitize_supersonic_name(_pick_item_display_name(measure, raw_name), raw_name)
         description = _pick_item_description(measure, display_name)
         owner = _pick_item_owner(measure)
         if owner and owner not in description:
@@ -441,10 +638,10 @@ def map_metric_req(
     if owner and owner not in description:
         description = f"{description}（负责人：{owner}）"
     metric_params = metric.get("type_params") or {}
-    filter_sql = metric.get("filter")
+    filter_sql = _pick_sql_text(metric.get("filter"))
 
     req: dict[str, Any] = {
-        "name": display_name or name,
+        "name": sanitize_supersonic_name(display_name or name, name),
         "bizName": biz_name(name),
         "description": description,
         "modelId": model_id,
@@ -454,10 +651,10 @@ def map_metric_req(
     }
 
     if metric_type == "simple":
-        measure_name = metric_params.get("measure") or name
+        measure_name = _pick_ref_name(metric_params.get("measure")) or name
         measure = measures_by_name.get(str(measure_name), {"name": measure_name, "agg": "sum"})
         agg = _lower(measure.get("agg") or "sum")
-        expr = measure.get("expr") or measure_name
+        expr = _pick_sql_text(measure.get("expr")) or measure_name
         req.update(
             {
                 "metricDefineType": "MEASURE",
@@ -477,17 +674,18 @@ def map_metric_req(
             }
         )
     elif metric_type in ("ratio", "derived"):
-        numerator = metric_params.get("numerator")
-        denominator = metric_params.get("denominator")
-        expr = metric_params.get("expr")
+        numerator = _pick_ref_name(metric_params.get("numerator"))
+        denominator = _pick_ref_name(metric_params.get("denominator"))
+        expr = _pick_sql_text(metric_params.get("expr"))
         if numerator and denominator:
             expr = f"{numerator} / {denominator}"
         metrics = metric_params.get("metrics") or []
         metric_refs = []
         if isinstance(metrics, list) and metrics:
             for item in metrics:
-                if isinstance(item, dict) and "name" in item:
-                    metric_refs.append({"id": None, "bizName": biz_name(item["name"])})
+                ref_name = _pick_ref_name(item)
+                if ref_name:
+                    metric_refs.append({"id": None, "bizName": biz_name(ref_name)})
         if numerator:
             metric_refs.append({"id": None, "bizName": biz_name(numerator)})
         if denominator:
@@ -503,7 +701,7 @@ def map_metric_req(
             }
         )
     else:
-        measure_name = metric_params.get("measure") or name
+        measure_name = _pick_ref_name(metric_params.get("measure")) or name
         req.update(
             {
                 "metricDefineType": "MEASURE",

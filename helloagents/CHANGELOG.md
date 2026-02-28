@@ -5,6 +5,10 @@
 ### 变更
 - **[MetricFlow]**: 严格校验 manifest.json 与 semantic_manifest.json，未知字段直接报错并支持本地 schema 覆盖
   - 影响: `src/mf2s2/metricflow/validation.py`, `src/mf2s2/metricflow/manifest.py`, `src/mf2s2/metricflow/loader.py`, `src/mf2s2/metricflow/schemas/dbt/manifest/v12.json`, `pyproject.toml`, `README.md`, `.env`, `.evn.example`, `tests/test_metricflow_project.py`
+- **[MetricFlow]**: 补齐 dbt manifest 与 semantic_manifest 严格校验的兼容字段（metric_aggregation_params、cumulative.metric、可空字段）
+  - 影响: `src/mf2s2/metricflow/validation.py`
+- **[MCP]**: import_local/import_remote 导入后导出 manifest.json 与 semantic_manifest.json 并逐一对比，确保导入完整性
+  - 影响: `src/mf2s2/mcp_server.py`, `src/mf2s2/compare.py`, `src/mf2s2/supersonic/exporter.py`, `tests/test_exporter.py`, `README.md`, `helloagents/modules/mcp.md`
 
 ### 新增
 - **[导入导出]**: 支持 MetricFlow ZIP 导入、Supersonic 覆盖写入与导出比对
@@ -12,6 +16,21 @@
   - 影响: `src/mf2s2/metricflow/project.py`, `src/mf2s2/mapping.py`, `src/mf2s2/supersonic/importer.py`, `src/mf2s2/supersonic/exporter.py`, `src/mf2s2/compare.py`, `src/mf2s2/mcp_server.py`
 
 ### 微调
+- **[MCP]**: import_local/import_remote 参数新增 dbt 项目 ZIP（本地路径/远程 URL），并从 ZIP 读取 `dbt_project.yml` 与 `profiles.yml` 注入数据库配置
+  - 类型: 微调（无方案包）
+  - 文件: `src/mf2s2/mcp_server.py`, `tests/test_mcp_remote_import.py`, `README.md`, `helloagents/modules/mcp.md`
+- **[MCP]**: import_local/import_remote 失败信息增加 Supersonic 健康快照（config/login/domain/database）
+  - 类型: 微调（无方案包）
+  - 文件: `src/mf2s2/mcp_server.py`, `helloagents/modules/mcp.md`
+- **[CLI]**: `serve` 预检阶段增加控制台日志，显示 Supersonic 登录/API 校验与 MCP 启动地址
+  - 类型: 微调（无方案包）
+  - 文件: `src/mf2s2/cli.py`, `tests/test_cli.py`, `README.md`, `helloagents/modules/cli.md`
+- **[MCP]**: 新增 `health` 工具，返回 Supersonic 登录、Domain API、Database API 健康状态
+  - 类型: 微调（无方案包）
+  - 文件: `src/mf2s2/mcp_server.py`, `tests/test_mcp_health.py`, `README.md`, `helloagents/modules/mcp.md`
+- **[CLI]**: `serve` 启动前新增 Supersonic 预检（登录 + API 可访问性），校验失败直接退出
+  - 类型: 微调（无方案包）
+  - 文件: `src/mf2s2/cli.py`, `tests/test_cli.py`, `README.md`, `helloagents/modules/cli.md`
 - **[数据库]**: 创建/更新数据库配置时加密密码并增强去重匹配（schema 缺失时按 host/user/db 复用）
   - 类型: 微调（无方案包）
   - 文件: `src/mf2s2/supersonic/client.py`, `src/mf2s2/supersonic/importer.py`, `src/mf2s2/mcp_server.py`, `src/mf2s2/cli.py`
