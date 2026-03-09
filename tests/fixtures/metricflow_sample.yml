@@ -1,0 +1,12 @@
+metrics:
+  - name: orders
+    type: SIMPLE
+    type_params:
+      measure: orders
+    label: "Orders"
+  - name: order_rate
+    type: ratio
+    type_params:
+      numerator: orders
+      denominator: visits
+    label: "Order Rate"

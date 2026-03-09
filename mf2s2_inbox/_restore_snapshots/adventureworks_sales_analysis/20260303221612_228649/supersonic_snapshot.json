@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "domain": {
+    "name": "AdventureWorks销售分析项目",
+    "bizName": "adventureworks_sales_analysis"
+  },
+  "datasets": [
+    {
+      "name": "AdventureWorks销售分析数据库连接配置",
+      "bizName": "adventureworks_sales_analysis_dataset",
+      "description": "PostgreSQL数据库连接配置，用于访问AdventureWorks销售分析数据，包含生产环境连接参数。",
+      "alias": null,
+      "queryConfig": {
+        "detailTypeDefaultConfig": {
+          "timeDefaultConfig": {
+            "unit": 1,
+            "period": "DAY",
+            "timeMode": "LAST"
+          },
+          "limit": 500
+        },
+        "aggregateTypeDefaultConfig": {
+          "timeDefaultConfig": {
+            "unit": 7,
+            "period": "DAY",
+            "timeMode": "RECENT"
+          },
+          "limit": 200
+        }
+      },
+      "admins": [],
+      "adminOrgs": [],
+      "dataSetModelConfigs": []
+    }
+  ],
+  "model_relas": []
+}

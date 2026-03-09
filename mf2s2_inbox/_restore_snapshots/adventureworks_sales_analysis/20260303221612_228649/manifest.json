@@ -1,0 +1,1970 @@
+{
+  "metadata": {
+    "project_name": "adventureworks_sales_analysis",
+    "profile_name": "adventureworks_sales_analysis",
+    "target_name": "dev",
+    "adapter_type": "postgres",
+    "target_schema": "public"
+  },
+  "semantic_models": [
+    {
+      "name": "fact_internet_sales",
+      "defaults": {
+        "agg_time_dimension": "order_date"
+      },
+      "description": "记录AdventureWorks在线销售业务的核心事实表，包含销售订单、数量、金额、折扣、税费等关键业务指标",
+      "node_relation": {
+        "alias": "stg_adventureworks__fact_internet_sales",
+        "schema_name": "public_staging",
+        "database": "metricsys",
+        "relation_name": "\"metricsys\".\"public_staging\".\"stg_adventureworks__fact_internet_sales\""
+      },
+      "primary_entity": null,
+      "entities": [
+        {
+          "name": "sales_order_line",
+          "description": "销售订单行实体",
+          "type": "primary",
+          "role": null,
+          "expr": "sales_order_number || '_' || sales_order_line_number::text",
+          "metadata": null,
+          "label": "销售订单行",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "customer",
+          "description": "客户实体",
+          "type": "foreign",
+          "role": null,
+          "expr": "customer_key",
+          "metadata": null,
+          "label": "客户",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "product",
+          "description": "产品实体",
+          "type": "foreign",
+          "role": null,
+          "expr": "product_key",
+          "metadata": null,
+          "label": "产品",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "promotion",
+          "description": "促销实体",
+          "type": "foreign",
+          "role": null,
+          "expr": "promotion_key",
+          "metadata": null,
+          "label": "促销",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "currency",
+          "description": "货币实体",
+          "type": "foreign",
+          "role": null,
+          "expr": "currency_key",
+          "metadata": null,
+          "label": "货币",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "sales_territory",
+          "description": "销售区域实体",
+          "type": "foreign",
+          "role": null,
+          "expr": "sales_territory_key",
+          "metadata": null,
+          "label": "销售区域",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "measures": [
+        {
+          "name": "order_quantity",
+          "agg": "sum",
+          "description": "订单数量总和",
+          "create_metric": false,
+          "expr": "order_quantity",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "订单数量总和",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "unit_price",
+          "agg": "sum",
+          "description": "单价总和",
+          "create_metric": false,
+          "expr": "unit_price",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "单价总和",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "extended_amount",
+          "agg": "sum",
+          "description": "扩展金额总和（数量×单价）",
+          "create_metric": false,
+          "expr": "extended_amount",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "扩展金额总和（数量×单价）",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "discount_amount",
+          "agg": "sum",
+          "description": "折扣金额总和",
+          "create_metric": false,
+          "expr": "discount_amount",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "折扣金额总和",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "product_standard_cost",
+          "agg": "sum",
+          "description": "产品标准成本总和",
+          "create_metric": false,
+          "expr": "product_standard_cost",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "产品标准成本总和",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "total_product_cost",
+          "agg": "sum",
+          "description": "总产品成本",
+          "create_metric": false,
+          "expr": "total_product_cost",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "总产品成本",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "sales_amount",
+          "agg": "sum",
+          "description": "销售金额总和",
+          "create_metric": false,
+          "expr": "sales_amount",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "销售金额总和",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "tax_amount",
+          "agg": "sum",
+          "description": "税费总和",
+          "create_metric": false,
+          "expr": "tax_amount",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "税费总和",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "freight_amount",
+          "agg": "sum",
+          "description": "运费总和",
+          "create_metric": false,
+          "expr": "freight_amount",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "运费总和",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "unit_price_avg",
+          "agg": "average",
+          "description": "平均单价",
+          "create_metric": false,
+          "expr": "unit_price",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "平均单价",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "unit_price_max",
+          "agg": "max",
+          "description": "最高单价",
+          "create_metric": false,
+          "expr": "unit_price",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "最高单价",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "unit_price_min",
+          "agg": "min",
+          "description": "最低单价",
+          "create_metric": false,
+          "expr": "unit_price",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "最低单价",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "order_quantity_avg",
+          "agg": "average",
+          "description": "平均订单数量",
+          "create_metric": false,
+          "expr": "order_quantity",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "平均订单数量",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "unit_price_discount_pct_avg",
+          "agg": "average",
+          "description": "平均折扣率",
+          "create_metric": false,
+          "expr": "unit_price_discount_pct",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "平均折扣率",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "product_key_count",
+          "agg": "count_distinct",
+          "description": "去重产品数量",
+          "create_metric": false,
+          "expr": "product_key",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "去重产品数量",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "promotion_key_count",
+          "agg": "count_distinct",
+          "description": "去重促销活动数量",
+          "create_metric": false,
+          "expr": "promotion_key",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "去重促销活动数量",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "order_date",
+          "description": "order_date日期时间信息",
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "day",
+            "validity_params": null
+          },
+          "expr": null,
+          "metadata": null,
+          "label": "订单日期",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "due_date",
+          "description": "due_date日期时间信息",
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "day",
+            "validity_params": null
+          },
+          "expr": null,
+          "metadata": null,
+          "label": "到期日期",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "ship_date",
+          "description": "ship_date日期时间信息",
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "day",
+            "validity_params": null
+          },
+          "expr": null,
+          "metadata": null,
+          "label": "发货日期",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "sales_order_number",
+          "description": "sales_order_number编号",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "销售订单号",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "sales_order_line_number",
+          "description": "sales_order_line_number编号",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "销售订单行号",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "revision_number",
+          "description": "revision_number编号",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "修订号",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "carrier_tracking_number",
+          "description": "carrier_tracking_number编号",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "承运商跟踪号",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "customer_po_number",
+          "description": "customer_po_number编号",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "客户采购订单号",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "label": "在线销售事实表",
+      "metadata": null,
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "name": "dim_customer",
+      "defaults": {
+        "agg_time_dimension": "birth_date"
+      },
+      "description": "客户主数据维度表，包含客户基本信息、联系方式、人口统计特征、地理位置等客户属性信息",
+      "node_relation": {
+        "alias": "stg_adventureworks__dim_customer",
+        "schema_name": "public_staging",
+        "database": "metricsys",
+        "relation_name": "\"metricsys\".\"public_staging\".\"stg_adventureworks__dim_customer\""
+      },
+      "primary_entity": null,
+      "entities": [
+        {
+          "name": "customer_key",
+          "description": "客户标识键",
+          "type": "primary",
+          "role": null,
+          "expr": null,
+          "metadata": null,
+          "label": "客户键",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "geography",
+          "description": "地理实体",
+          "type": "foreign",
+          "role": null,
+          "expr": "geography_key",
+          "metadata": null,
+          "label": "地理",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "measures": [
+        {
+          "name": "customer_key_count",
+          "agg": "count_distinct",
+          "description": "去重客户数量",
+          "create_metric": false,
+          "expr": "customer_key",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "去重客户数量",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "yearly_income_avg",
+          "agg": "average",
+          "description": "平均客户年收入",
+          "create_metric": false,
+          "expr": "yearly_income",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "平均客户年收入",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "customer_alternate_key",
+          "description": "客户备用标识键",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "客户备用键",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "title",
+          "description": "客户称谓（先生/女士等）",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "称谓",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "first_name",
+          "description": "客户名字",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "名字",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "middle_name",
+          "description": "middle_name标识符",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "中间名",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "last_name",
+          "description": "last_name名称",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "姓氏",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "name_style",
+          "description": "name_style名称",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "姓名样式",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "birth_date",
+          "description": "birth_date日期时间信息",
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "day",
+            "validity_params": null
+          },
+          "expr": null,
+          "metadata": null,
+          "label": "出生日期",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "marital_status",
+          "description": "marital_status状态",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "婚姻状况",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "suffix",
+          "description": "suffix维度属性",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "后缀",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "gender",
+          "description": "gender维度属性",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "性别",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "email_address",
+          "description": "email_address电子邮件地址",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "电子邮件地址",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "yearly_income",
+          "description": "yearly_income维度属性",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "年收入",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "total_children",
+          "description": "total_children维度属性",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "子女总数",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "number_children_at_home",
+          "description": "number_children_at_home编号",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "在家子女数",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "english_education",
+          "description": "english_education维度属性",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "英语教育程度",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "english_occupation",
+          "description": "english_occupation维度属性",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "英语职业",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "house_owner_flag",
+          "description": "house_owner_flag维度属性",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "房主标志",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "number_cars_owned",
+          "description": "number_cars_owned编号",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "拥有汽车数",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "address_line1",
+          "description": "address_line1地址信息",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "地址行1",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "address_line2",
+          "description": "address_line2地址信息",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "地址行2",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "phone",
+          "description": "phone电话号码",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "电话",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "date_first_purchase",
+          "description": "date_first_purchase日期时间信息",
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "day",
+            "validity_params": null
+          },
+          "expr": null,
+          "metadata": null,
+          "label": "首次购买日期",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "commute_distance",
+          "description": "commute_distance维度属性",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "通勤距离",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "label": "客户维度表",
+      "metadata": null,
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "name": "dim_product",
+      "defaults": null,
+      "description": "产品主数据维度表，包含产品基本信息、类别、颜色、尺寸等产品属性信息",
+      "node_relation": {
+        "alias": "stg_adventureworks__dim_product",
+        "schema_name": "public_staging",
+        "database": "metricsys",
+        "relation_name": "\"metricsys\".\"public_staging\".\"stg_adventureworks__dim_product\""
+      },
+      "primary_entity": null,
+      "entities": [
+        {
+          "name": "product_key",
+          "description": "产品标识键",
+          "type": "primary",
+          "role": null,
+          "expr": null,
+          "metadata": null,
+          "label": "产品键",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "product_subcategory",
+          "description": "产品实体",
+          "type": "foreign",
+          "role": null,
+          "expr": "product_subcategory_key",
+          "metadata": null,
+          "label": "产品子类别",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "measures": [],
+      "dimensions": [
+        {
+          "name": "english_product_name",
+          "description": "english_product_name名称",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "产品英文名称",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "color",
+          "description": "color维度属性",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "Color",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "size",
+          "description": "size维度属性",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "尺寸",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "label": "产品维度表",
+      "metadata": null,
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "name": "dim_date",
+      "defaults": {
+        "agg_time_dimension": "full_date_alternate_key"
+      },
+      "description": "日期时间维度表，支持多层级时间分析，包含日历日期、财年、季度、月份等时间属性",
+      "node_relation": {
+        "alias": "stg_adventureworks__dim_date",
+        "schema_name": "public_staging",
+        "database": "metricsys",
+        "relation_name": "\"metricsys\".\"public_staging\".\"stg_adventureworks__dim_date\""
+      },
+      "primary_entity": null,
+      "entities": [
+        {
+          "name": "date_key",
+          "description": "date_key日期时间信息",
+          "type": "primary",
+          "role": null,
+          "expr": null,
+          "metadata": null,
+          "label": "日期键",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "measures": [],
+      "dimensions": [
+        {
+          "name": "full_date_alternate_key",
+          "description": "full_date_alternate_key日期时间信息",
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "day",
+            "validity_params": null
+          },
+          "expr": null,
+          "metadata": null,
+          "label": "full date alternate 键",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "calendar_year",
+          "description": "calendar_year维度属性",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "Calendar Year",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "calendar_quarter",
+          "description": "calendar_quarter维度属性",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "Calendar Quarter",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "english_month_name",
+          "description": "english_month_name名称",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "English Month Name",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "fiscal_year",
+          "description": "fiscal_year维度属性",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "Fiscal Year",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "label": "日期维度表",
+      "metadata": null,
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "name": "fact_reseller_sales",
+      "defaults": {
+        "agg_time_dimension": "order_date"
+      },
+      "description": "经销商销售事实表，记录通过经销商渠道产生的销售业务数据，包含销售订单、数量、金额、折扣、税费等关键业务指标",
+      "node_relation": {
+        "alias": "stg_adventureworks__fact_reseller_sales",
+        "schema_name": "public_staging",
+        "database": "metricsys",
+        "relation_name": "\"metricsys\".\"public_staging\".\"stg_adventureworks__fact_reseller_sales\""
+      },
+      "primary_entity": null,
+      "entities": [
+        {
+          "name": "reseller_sales_order_line",
+          "description": "经销商销售订单行实体",
+          "type": "primary",
+          "role": null,
+          "expr": "sales_order_number || '_' || sales_order_line_number::text",
+          "metadata": null,
+          "label": "经销商销售订单行",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "reseller",
+          "description": "经销商实体",
+          "type": "foreign",
+          "role": null,
+          "expr": "reseller_key",
+          "metadata": null,
+          "label": "经销商",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "employee",
+          "description": "员工实体",
+          "type": "foreign",
+          "role": null,
+          "expr": "employee_key",
+          "metadata": null,
+          "label": "员工",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "product",
+          "description": "产品实体",
+          "type": "foreign",
+          "role": null,
+          "expr": "product_key",
+          "metadata": null,
+          "label": "产品",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "sales_territory",
+          "description": "销售区域实体",
+          "type": "foreign",
+          "role": null,
+          "expr": "sales_territory_key",
+          "metadata": null,
+          "label": "销售区域",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "measures": [
+        {
+          "name": "reseller_order_quantity",
+          "agg": "sum",
+          "description": "经销商订单数量总和",
+          "create_metric": false,
+          "expr": "order_quantity",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "经销商订单数量总和",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "reseller_unit_price",
+          "agg": "sum",
+          "description": "经销商单价总和",
+          "create_metric": false,
+          "expr": "unit_price",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "经销商单价总和",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "reseller_extended_amount",
+          "agg": "sum",
+          "description": "经销商扩展金额总和（数量×单价）",
+          "create_metric": false,
+          "expr": "extended_amount",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "经销商扩展金额总和（数量×单价）",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "reseller_discount_amount",
+          "agg": "sum",
+          "description": "经销商折扣金额总和",
+          "create_metric": false,
+          "expr": "discount_amount",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "经销商折扣金额总和",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "reseller_product_standard_cost",
+          "agg": "sum",
+          "description": "经销商产品标准成本总和",
+          "create_metric": false,
+          "expr": "product_standard_cost",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "经销商产品标准成本总和",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "reseller_total_product_cost",
+          "agg": "sum",
+          "description": "经销商总产品成本",
+          "create_metric": false,
+          "expr": "total_product_cost",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "经销商总产品成本",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "reseller_sales_amount",
+          "agg": "sum",
+          "description": "经销商销售金额总和",
+          "create_metric": false,
+          "expr": "sales_amount",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "经销商销售金额总和",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "reseller_tax_amount",
+          "agg": "sum",
+          "description": "经销商税费总和",
+          "create_metric": false,
+          "expr": "tax_amount",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "经销商税费总和",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "reseller_freight_amount",
+          "agg": "sum",
+          "description": "经销商运费总和",
+          "create_metric": false,
+          "expr": "freight_amount",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "经销商运费总和",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "reseller_unit_price_avg",
+          "agg": "average",
+          "description": "经销商平均单价",
+          "create_metric": false,
+          "expr": "unit_price",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "经销商平均单价",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "reseller_unit_price_max",
+          "agg": "max",
+          "description": "经销商最高单价",
+          "create_metric": false,
+          "expr": "unit_price",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "经销商最高单价",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "reseller_unit_price_min",
+          "agg": "min",
+          "description": "经销商最低单价",
+          "create_metric": false,
+          "expr": "unit_price",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "经销商最低单价",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "reseller_order_quantity_avg",
+          "agg": "average",
+          "description": "经销商平均订单数量",
+          "create_metric": false,
+          "expr": "order_quantity",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "经销商平均订单数量",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "reseller_unit_price_discount_pct_avg",
+          "agg": "average",
+          "description": "经销商平均折扣率",
+          "create_metric": false,
+          "expr": "unit_price_discount_pct",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "经销商平均折扣率",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "reseller_product_key_count",
+          "agg": "count_distinct",
+          "description": "经销商去重产品数量",
+          "create_metric": false,
+          "expr": "product_key",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "经销商去重产品数量",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "reseller_key_count",
+          "agg": "count_distinct",
+          "description": "经销商去重经销商数量",
+          "create_metric": false,
+          "expr": "reseller_key",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "经销商去重经销商数量",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "reseller_employee_key_count",
+          "agg": "count_distinct",
+          "description": "经销商去重员工数量",
+          "create_metric": false,
+          "expr": "employee_key",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "经销商去重员工数量",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "order_date",
+          "description": "订单日期",
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "day",
+            "validity_params": null
+          },
+          "expr": null,
+          "metadata": null,
+          "label": "订单日期",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "due_date",
+          "description": "到期日期",
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "day",
+            "validity_params": null
+          },
+          "expr": null,
+          "metadata": null,
+          "label": "到期日期",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "ship_date",
+          "description": "发货日期",
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "day",
+            "validity_params": null
+          },
+          "expr": null,
+          "metadata": null,
+          "label": "发货日期",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "sales_order_number",
+          "description": "销售订单号",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "销售订单号",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "sales_order_line_number",
+          "description": "销售订单行号",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "销售订单行号",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "revision_number",
+          "description": "修订号",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "修订号",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "carrier_tracking_number",
+          "description": "承运商跟踪号",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "承运商跟踪号",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "customer_po_number",
+          "description": "客户采购订单号",
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "客户采购订单号",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "label": "经销商销售事实表",
+      "metadata": null,
+      "config": {
+        "meta": {}
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "sales_amount"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "sales_amount"
+          }
+        ]
+      },
+      "name": "total_sales_amount",
+      "description": "累计销售金额总和",
+      "label": "总销售金额",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "order_quantity"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "order_quantity"
+          }
+        ]
+      },
+      "name": "total_order_quantity",
+      "description": "累计订单数量总和",
+      "label": "总订单数量",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "discount_amount"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "discount_amount"
+          }
+        ]
+      },
+      "name": "total_discount_amount",
+      "description": "累计折扣金额总和",
+      "label": "总折扣金额",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "tax_amount"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "tax_amount"
+          }
+        ]
+      },
+      "name": "total_tax_amount",
+      "description": "累计税费总和",
+      "label": "总税费",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "freight_amount"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "freight_amount"
+          }
+        ]
+      },
+      "name": "total_freight_amount",
+      "description": "累计运费总和",
+      "label": "总运费",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "total_product_cost"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "total_product_cost"
+          }
+        ]
+      },
+      "name": "total_product_cost",
+      "description": "累计产品成本总和",
+      "label": "总产品成本",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "unit_price_avg"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "unit_price_avg"
+          }
+        ]
+      },
+      "name": "average_unit_price",
+      "description": "平均单价",
+      "label": "平均单价",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "unit_price_max"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "unit_price_max"
+          }
+        ]
+      },
+      "name": "max_unit_price",
+      "description": "最高单价",
+      "label": "最高单价",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "unit_price_min"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "unit_price_min"
+          }
+        ]
+      },
+      "name": "min_unit_price",
+      "description": "最低单价",
+      "label": "最低单价",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "order_quantity_avg"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "order_quantity_avg"
+          }
+        ]
+      },
+      "name": "average_order_quantity",
+      "description": "平均订单数量",
+      "label": "平均订单数量",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "unit_price_discount_pct_avg"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "unit_price_discount_pct_avg"
+          }
+        ]
+      },
+      "name": "average_discount_pct",
+      "description": "平均折扣率",
+      "label": "平均折扣率",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "product_key_count"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "product_key_count"
+          }
+        ]
+      },
+      "name": "distinct_products",
+      "description": "去重产品数量",
+      "label": "产品数",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "promotion_key_count"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "promotion_key_count"
+          }
+        ]
+      },
+      "name": "distinct_promotions",
+      "description": "去重促销活动数量",
+      "label": "促销活动数",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "customer_key_count"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "customer_key_count"
+          }
+        ]
+      },
+      "name": "distinct_customers",
+      "description": "去重客户数量",
+      "label": "客户数",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "customer_key_count"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "customer_key_count"
+          }
+        ]
+      },
+      "name": "customer_count_by_region",
+      "description": "按区域统计的客户数量",
+      "label": "按区域客户数",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "yearly_income_avg"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "yearly_income_avg"
+          }
+        ]
+      },
+      "name": "average_customer_income",
+      "description": "平均客户年收入",
+      "label": "平均客户收入",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "reseller_order_quantity"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "reseller_order_quantity"
+          }
+        ]
+      },
+      "name": "reseller_total_order_quantity",
+      "description": "经销商订单数量总和",
+      "label": "经销商订单数量总和",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "reseller_discount_amount"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "reseller_discount_amount"
+          }
+        ]
+      },
+      "name": "reseller_total_discount_amount",
+      "description": "经销商折扣金额总和",
+      "label": "经销商折扣金额总和",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "reseller_tax_amount"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "reseller_tax_amount"
+          }
+        ]
+      },
+      "name": "reseller_total_tax_amount",
+      "description": "经销商税费总和",
+      "label": "经销商税费总和",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    }
+  ],
+  "saved_queries": [],
+  "project_configuration": {
+    "time_spine_table_configurations": [],
+    "metadata": null,
+    "dsi_package_version": {
+      "major_version": "0",
+      "minor_version": "10",
+      "patch_version": "5"
+    },
+    "time_spines": [
+      {
+        "node_relation": {
+          "alias": "time_spine",
+          "schema_name": "public_marts",
+          "database": "metricsys",
+          "relation_name": "\"metricsys\".\"public_marts\".\"time_spine\""
+        },
+        "primary_column": {
+          "name": "date_day",
+          "time_granularity": "day"
+        },
+        "custom_granularities": []
+      }
+    ]
+  }
+}

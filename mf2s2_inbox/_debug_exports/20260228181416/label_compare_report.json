@@ -1,0 +1,8 @@
+{
+  "expected": "mf2s2_inbox\\_restore_snapshots\\adventureworks_sales_analysis\\20260228164538_314978\\semantic_manifest.json",
+  "actual": "mf2s2_inbox\\_debug_exports\\20260228181416\\semantic_manifest.json",
+  "domain": "adventureworks_sales_analysis",
+  "total_cjk_labels_compared": 194,
+  "mismatch_count": 0,
+  "mismatches": []
+}

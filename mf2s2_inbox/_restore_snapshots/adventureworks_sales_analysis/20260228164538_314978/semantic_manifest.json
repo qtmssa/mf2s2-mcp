@@ -1,0 +1,3794 @@
+{
+  "semantic_models": [
+    {
+      "name": "fact_reseller_sales",
+      "defaults": {
+        "agg_time_dimension": "order_date"
+      },
+      "description": null,
+      "node_relation": {
+        "alias": "stg_adventureworks__fact_reseller_sales",
+        "schema_name": "public_staging",
+        "database": "metricsys",
+        "relation_name": "\"metricsys\".\"public_staging\".\"stg_adventureworks__fact_reseller_sales\""
+      },
+      "primary_entity": null,
+      "entities": [
+        {
+          "name": "reseller_sales_order_line",
+          "description": null,
+          "type": "primary",
+          "role": null,
+          "expr": "sales_order_number || '_' || sales_order_line_number::text",
+          "metadata": null,
+          "label": "Reseller Sales Order Line",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "measures": [
+        {
+          "name": "reseller_sales_amount",
+          "agg": "sum",
+          "description": "经销商销售金额总和",
+          "create_metric": false,
+          "expr": "sales_amount",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "经销商销售金额总和",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "order_date",
+          "description": null,
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "day",
+            "validity_params": null
+          },
+          "expr": null,
+          "metadata": null,
+          "label": "订单日期",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "label": "经销商销售事实表",
+      "metadata": null,
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "name": "time_spine",
+      "defaults": {
+        "agg_time_dimension": "date_day"
+      },
+      "description": null,
+      "node_relation": {
+        "alias": "time_spine",
+        "schema_name": "public_marts",
+        "database": "metricsys",
+        "relation_name": "\"metricsys\".\"public_marts\".\"time_spine\""
+      },
+      "primary_entity": null,
+      "entities": [
+        {
+          "name": "date_id",
+          "description": null,
+          "type": "primary",
+          "role": null,
+          "expr": "date_day",
+          "metadata": null,
+          "label": "Date Id",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "measures": [],
+      "dimensions": [
+        {
+          "name": "date_day",
+          "description": null,
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "day",
+            "validity_params": null
+          },
+          "expr": "date_day",
+          "metadata": null,
+          "label": "Date Day",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "calendar_year",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "Calendar Year",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "calendar_quarter",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "Calendar Quarter",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "month_name",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "月份名称",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "month_number",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "month 编号",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "day_name",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "星期名称",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "date_year",
+          "description": null,
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "year",
+            "validity_params": null
+          },
+          "expr": null,
+          "metadata": null,
+          "label": "Date Year",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "date_quarter",
+          "description": null,
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "quarter",
+            "validity_params": null
+          },
+          "expr": null,
+          "metadata": null,
+          "label": "Date Quarter",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "date_month",
+          "description": null,
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "month",
+            "validity_params": null
+          },
+          "expr": null,
+          "metadata": null,
+          "label": "Date Month",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "date_week",
+          "description": null,
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "week",
+            "validity_params": null
+          },
+          "expr": null,
+          "metadata": null,
+          "label": "Date Week",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "label": "时间轴线表",
+      "metadata": null,
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "name": "fact_call_center",
+      "defaults": {
+        "agg_time_dimension": "call_date"
+      },
+      "description": null,
+      "node_relation": {
+        "alias": "stg_adventureworks__fact_call_center",
+        "schema_name": "public_staging",
+        "database": "metricsys",
+        "relation_name": "\"metricsys\".\"public_staging\".\"stg_adventureworks__fact_call_center\""
+      },
+      "primary_entity": null,
+      "entities": [
+        {
+          "name": "fact_call_center_id",
+          "description": null,
+          "type": "primary",
+          "role": null,
+          "expr": "fact_call_center_id",
+          "metadata": null,
+          "label": "Fact Call Center Id",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "date_key",
+          "description": null,
+          "type": "foreign",
+          "role": null,
+          "expr": "date_key",
+          "metadata": null,
+          "label": "日期键",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "measures": [
+        {
+          "name": "calls",
+          "agg": "sum",
+          "description": "呼叫总数",
+          "create_metric": false,
+          "expr": "calls",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "呼叫总数",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "automatic_responses",
+          "agg": "sum",
+          "description": "自动响应总数",
+          "create_metric": false,
+          "expr": "automatic_responses",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "自动响应总数",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "orders",
+          "agg": "sum",
+          "description": "订单总数",
+          "create_metric": false,
+          "expr": "orders",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "订单总数",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "issues_raised",
+          "agg": "sum",
+          "description": "问题提出总数",
+          "create_metric": false,
+          "expr": "issues_raised",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "问题提出总数",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "total_operators",
+          "agg": "sum",
+          "description": "操作员总数",
+          "create_metric": false,
+          "expr": "total_operators",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "操作员总数",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "response_rate",
+          "agg": "average",
+          "description": "平均自动响应率",
+          "create_metric": false,
+          "expr": "response_rate",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "平均自动响应率",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "order_rate",
+          "agg": "average",
+          "description": "平均订单转化率",
+          "create_metric": false,
+          "expr": "order_rate",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "平均订单转化率",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "issue_rate",
+          "agg": "average",
+          "description": "平均问题率",
+          "create_metric": false,
+          "expr": "issue_rate",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "平均问题率",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "calls_per_operator",
+          "agg": "average",
+          "description": "平均人均呼叫数",
+          "create_metric": false,
+          "expr": "calls_per_operator",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "平均人均呼叫数",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "call_date",
+          "description": null,
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "day",
+            "validity_params": null
+          },
+          "expr": null,
+          "metadata": null,
+          "label": "call 日期",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "wage_type",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "Wage Type",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "shift",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "Shift",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "label": "呼叫中心事实表",
+      "metadata": null,
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "name": "dim_customer",
+      "defaults": {
+        "agg_time_dimension": "birth_date"
+      },
+      "description": null,
+      "node_relation": {
+        "alias": "stg_adventureworks__dim_customer",
+        "schema_name": "public_staging",
+        "database": "metricsys",
+        "relation_name": "\"metricsys\".\"public_staging\".\"stg_adventureworks__dim_customer\""
+      },
+      "primary_entity": null,
+      "entities": [
+        {
+          "name": "customer_key",
+          "description": null,
+          "type": "primary",
+          "role": null,
+          "expr": null,
+          "metadata": null,
+          "label": "客户键",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "geography",
+          "description": null,
+          "type": "foreign",
+          "role": null,
+          "expr": "geography_key",
+          "metadata": null,
+          "label": "地理",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "measures": [
+        {
+          "name": "customer_key_count",
+          "agg": "count_distinct",
+          "description": "去重客户数量",
+          "create_metric": false,
+          "expr": "customer_key",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "去重客户数量",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "yearly_income_avg",
+          "agg": "average",
+          "description": "平均客户年收入",
+          "create_metric": false,
+          "expr": "yearly_income",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "平均客户年收入",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "customer_alternate_key",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "客户备用键",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "title",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "称谓",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "first_name",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "名字",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "middle_name",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "中间名",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "last_name",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "姓氏",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "name_style",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "姓名样式",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "birth_date",
+          "description": null,
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "day",
+            "validity_params": null
+          },
+          "expr": null,
+          "metadata": null,
+          "label": "出生日期",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "marital_status",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "婚姻状况",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "suffix",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "后缀",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "gender",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "性别",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "email_address",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "电子邮件地址",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "yearly_income",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "年收入",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "total_children",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "子女总数",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "number_children_at_home",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "在家子女数",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "english_education",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "英语教育程度",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "english_occupation",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "英语职业",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "house_owner_flag",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "房主标志",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "number_cars_owned",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "拥有汽车数",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "address_line1",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "地址行1",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "address_line2",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "地址行2",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "phone",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "电话",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "date_first_purchase",
+          "description": null,
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "day",
+            "validity_params": null
+          },
+          "expr": null,
+          "metadata": null,
+          "label": "首次购买日期",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "commute_distance",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "通勤距离",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "label": "客户维度表",
+      "metadata": null,
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "name": "dim_product",
+      "defaults": null,
+      "description": null,
+      "node_relation": {
+        "alias": "stg_adventureworks__dim_product",
+        "schema_name": "public_staging",
+        "database": "metricsys",
+        "relation_name": "\"metricsys\".\"public_staging\".\"stg_adventureworks__dim_product\""
+      },
+      "primary_entity": null,
+      "entities": [
+        {
+          "name": "product_key",
+          "description": null,
+          "type": "primary",
+          "role": null,
+          "expr": null,
+          "metadata": null,
+          "label": "产品键",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "product_subcategory",
+          "description": null,
+          "type": "foreign",
+          "role": null,
+          "expr": "product_subcategory_key",
+          "metadata": null,
+          "label": "产品子类别",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "measures": [],
+      "dimensions": [
+        {
+          "name": "english_product_name",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "产品英文名称",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "color",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "Color",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "size",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "尺寸",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "label": "产品维度表",
+      "metadata": null,
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "name": "dim_sales_territory",
+      "defaults": null,
+      "description": null,
+      "node_relation": {
+        "alias": "stg_adventureworks__dim_sales_territory",
+        "schema_name": "public_staging",
+        "database": "metricsys",
+        "relation_name": "\"metricsys\".\"public_staging\".\"stg_adventureworks__dim_sales_territory\""
+      },
+      "primary_entity": null,
+      "entities": [
+        {
+          "name": "sales_territory_key",
+          "description": null,
+          "type": "primary",
+          "role": null,
+          "expr": null,
+          "metadata": null,
+          "label": "销售区域键",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "measures": [],
+      "dimensions": [
+        {
+          "name": "sales_territory_alternate_key",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "sales territory alternate 键",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "sales_territory_region",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "销售区域",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "sales_territory_country",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "销售国家",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "sales_territory_group",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "销售区域组",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "label": "销售区域维度表",
+      "metadata": null,
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "name": "fact_internet_sales",
+      "defaults": {
+        "agg_time_dimension": "order_date"
+      },
+      "description": null,
+      "node_relation": {
+        "alias": "stg_adventureworks__fact_internet_sales",
+        "schema_name": "public_staging",
+        "database": "metricsys",
+        "relation_name": "\"metricsys\".\"public_staging\".\"stg_adventureworks__fact_internet_sales\""
+      },
+      "primary_entity": null,
+      "entities": [
+        {
+          "name": "sales_order_line",
+          "description": null,
+          "type": "primary",
+          "role": null,
+          "expr": "sales_order_number || '_' || sales_order_line_number::text",
+          "metadata": null,
+          "label": "销售订单行",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "customer",
+          "description": null,
+          "type": "foreign",
+          "role": null,
+          "expr": "customer_key",
+          "metadata": null,
+          "label": "客户",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "product",
+          "description": null,
+          "type": "foreign",
+          "role": null,
+          "expr": "product_key",
+          "metadata": null,
+          "label": "产品",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "promotion",
+          "description": null,
+          "type": "foreign",
+          "role": null,
+          "expr": "promotion_key",
+          "metadata": null,
+          "label": "促销",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "currency",
+          "description": null,
+          "type": "foreign",
+          "role": null,
+          "expr": "currency_key",
+          "metadata": null,
+          "label": "货币",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "sales_territory",
+          "description": null,
+          "type": "foreign",
+          "role": null,
+          "expr": "sales_territory_key",
+          "metadata": null,
+          "label": "销售区域",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "measures": [
+        {
+          "name": "order_quantity",
+          "agg": "sum",
+          "description": "订单数量总和",
+          "create_metric": false,
+          "expr": "order_quantity",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "订单数量总和",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "unit_price",
+          "agg": "sum",
+          "description": "单价总和",
+          "create_metric": false,
+          "expr": "unit_price",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "单价总和",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "extended_amount",
+          "agg": "sum",
+          "description": "扩展金额总和（数量×单价）",
+          "create_metric": false,
+          "expr": "extended_amount",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "扩展金额总和（数量×单价）",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "discount_amount",
+          "agg": "sum",
+          "description": "折扣金额总和",
+          "create_metric": false,
+          "expr": "discount_amount",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "折扣金额总和",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "product_standard_cost",
+          "agg": "sum",
+          "description": "产品标准成本总和",
+          "create_metric": false,
+          "expr": "product_standard_cost",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "产品标准成本总和",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "total_product_cost",
+          "agg": "sum",
+          "description": "总产品成本",
+          "create_metric": false,
+          "expr": "total_product_cost",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "总产品成本",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "sales_amount",
+          "agg": "sum",
+          "description": "销售金额总和",
+          "create_metric": false,
+          "expr": "sales_amount",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "销售金额总和",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "tax_amount",
+          "agg": "sum",
+          "description": "税费总和",
+          "create_metric": false,
+          "expr": "tax_amount",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "税费总和",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "freight_amount",
+          "agg": "sum",
+          "description": "运费总和",
+          "create_metric": false,
+          "expr": "freight_amount",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "运费总和",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "unit_price_avg",
+          "agg": "average",
+          "description": "平均单价",
+          "create_metric": false,
+          "expr": "unit_price",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "平均单价",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "unit_price_max",
+          "agg": "max",
+          "description": "最高单价",
+          "create_metric": false,
+          "expr": "unit_price",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "最高单价",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "unit_price_min",
+          "agg": "min",
+          "description": "最低单价",
+          "create_metric": false,
+          "expr": "unit_price",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "最低单价",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "order_quantity_avg",
+          "agg": "average",
+          "description": "平均订单数量",
+          "create_metric": false,
+          "expr": "order_quantity",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "平均订单数量",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "unit_price_discount_pct_avg",
+          "agg": "average",
+          "description": "平均折扣率",
+          "create_metric": false,
+          "expr": "unit_price_discount_pct",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "平均折扣率",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "product_key_count",
+          "agg": "count_distinct",
+          "description": "去重产品数量",
+          "create_metric": false,
+          "expr": "product_key",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "去重产品数量",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "promotion_key_count",
+          "agg": "count_distinct",
+          "description": "去重促销活动数量",
+          "create_metric": false,
+          "expr": "promotion_key",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "去重促销活动数量",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "order_date",
+          "description": null,
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "day",
+            "validity_params": null
+          },
+          "expr": null,
+          "metadata": null,
+          "label": "订单日期",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "due_date",
+          "description": null,
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "day",
+            "validity_params": null
+          },
+          "expr": null,
+          "metadata": null,
+          "label": "到期日期",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "ship_date",
+          "description": null,
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "day",
+            "validity_params": null
+          },
+          "expr": null,
+          "metadata": null,
+          "label": "发货日期",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "sales_order_number",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "销售订单号",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "sales_order_line_number",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "销售订单行号",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "revision_number",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "修订号",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "carrier_tracking_number",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "承运商跟踪号",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "customer_po_number",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "客户采购订单号",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "label": "在线销售事实表",
+      "metadata": null,
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "name": "fact_sales_quota",
+      "defaults": {
+        "agg_time_dimension": "quota_date"
+      },
+      "description": null,
+      "node_relation": {
+        "alias": "stg_adventureworks__fact_sales_quota",
+        "schema_name": "public_staging",
+        "database": "metricsys",
+        "relation_name": "\"metricsys\".\"public_staging\".\"stg_adventureworks__fact_sales_quota\""
+      },
+      "primary_entity": null,
+      "entities": [
+        {
+          "name": "sales_quota_key",
+          "description": null,
+          "type": "primary",
+          "role": null,
+          "expr": "sales_quota_key",
+          "metadata": null,
+          "label": "销售配额键",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "employee_key",
+          "description": null,
+          "type": "foreign",
+          "role": null,
+          "expr": "employee_key",
+          "metadata": null,
+          "label": "Employee Key",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "date_key",
+          "description": null,
+          "type": "foreign",
+          "role": null,
+          "expr": "date_key",
+          "metadata": null,
+          "label": "日期键",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "measures": [
+        {
+          "name": "sales_amount_quota",
+          "agg": "sum",
+          "description": "销售配额金额总和",
+          "create_metric": false,
+          "expr": "sales_amount_quota",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "销售配额金额总和",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "monthly_quota",
+          "agg": "sum",
+          "description": "月度配额总和",
+          "create_metric": false,
+          "expr": "monthly_quota",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "月度配额总和",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "daily_quota",
+          "agg": "sum",
+          "description": "日度配额总和",
+          "create_metric": false,
+          "expr": "daily_quota",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "日度配额总和",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "quota_per_employee",
+          "agg": "average",
+          "description": "人均销售配额",
+          "create_metric": false,
+          "expr": "sales_amount_quota",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "人均销售配额",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "quota_date",
+          "description": null,
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "day",
+            "validity_params": null
+          },
+          "expr": null,
+          "metadata": null,
+          "label": "quota 日期",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "calendar_year",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "Calendar Year",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "calendar_quarter",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "Calendar Quarter",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "quarter_label",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "Quarter Label",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "label": "销售配额事实表",
+      "metadata": null,
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "name": "dim_date",
+      "defaults": {
+        "agg_time_dimension": "full_date_alternate_key"
+      },
+      "description": null,
+      "node_relation": {
+        "alias": "stg_adventureworks__dim_date",
+        "schema_name": "public_staging",
+        "database": "metricsys",
+        "relation_name": "\"metricsys\".\"public_staging\".\"stg_adventureworks__dim_date\""
+      },
+      "primary_entity": null,
+      "entities": [
+        {
+          "name": "date_key",
+          "description": null,
+          "type": "primary",
+          "role": null,
+          "expr": null,
+          "metadata": null,
+          "label": "日期键",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "measures": [],
+      "dimensions": [
+        {
+          "name": "full_date_alternate_key",
+          "description": null,
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "day",
+            "validity_params": null
+          },
+          "expr": null,
+          "metadata": null,
+          "label": "full date alternate 键",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "calendar_year",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "Calendar Year",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "calendar_quarter",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "Calendar Quarter",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "english_month_name",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "English Month Name",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "fiscal_year",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "Fiscal Year",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "label": "日期维度表",
+      "metadata": null,
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "name": "fact_currency_rate",
+      "defaults": {
+        "agg_time_dimension": "rate_date"
+      },
+      "description": null,
+      "node_relation": {
+        "alias": "stg_adventureworks__fact_currency_rate",
+        "schema_name": "public_staging",
+        "database": "metricsys",
+        "relation_name": "\"metricsys\".\"public_staging\".\"stg_adventureworks__fact_currency_rate\""
+      },
+      "primary_entity": null,
+      "entities": [
+        {
+          "name": "currency_rate_record",
+          "description": null,
+          "type": "primary",
+          "role": null,
+          "expr": "currency_key || '_' || date_key::text",
+          "metadata": null,
+          "label": "Currency Rate Record",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "currency_key",
+          "description": null,
+          "type": "foreign",
+          "role": null,
+          "expr": "currency_key",
+          "metadata": null,
+          "label": "货币键",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "date_key",
+          "description": null,
+          "type": "foreign",
+          "role": null,
+          "expr": "date_key",
+          "metadata": null,
+          "label": "日期键",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "measures": [
+        {
+          "name": "average_rate",
+          "agg": "average",
+          "description": "平均汇率",
+          "create_metric": false,
+          "expr": "average_rate",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "平均汇率",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "end_of_day_rate",
+          "agg": "average",
+          "description": "平均收盘汇率",
+          "create_metric": false,
+          "expr": "end_of_day_rate",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "平均收盘汇率",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "rate_change_pct",
+          "agg": "average",
+          "description": "平均汇率变化百分比",
+          "create_metric": false,
+          "expr": "rate_change_pct",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "平均汇率变化百分比",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "rate_change_abs",
+          "agg": "average",
+          "description": "平均汇率绝对变化",
+          "create_metric": false,
+          "expr": "rate_change_abs",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "平均汇率绝对变化",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "rate_date",
+          "description": null,
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "day",
+            "validity_params": null
+          },
+          "expr": null,
+          "metadata": null,
+          "label": "rate 日期",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "label": "货币汇率事实表",
+      "metadata": null,
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "name": "dim_promotion",
+      "defaults": {
+        "agg_time_dimension": "start_date"
+      },
+      "description": null,
+      "node_relation": {
+        "alias": "stg_adventureworks__dim_promotion",
+        "schema_name": "public_staging",
+        "database": "metricsys",
+        "relation_name": "\"metricsys\".\"public_staging\".\"stg_adventureworks__dim_promotion\""
+      },
+      "primary_entity": null,
+      "entities": [
+        {
+          "name": "promotion_key",
+          "description": null,
+          "type": "primary",
+          "role": null,
+          "expr": null,
+          "metadata": null,
+          "label": "促销键",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "measures": [],
+      "dimensions": [
+        {
+          "name": "promotion_alternate_key",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "promotion alternate 键",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "english_promotion_name",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "English Promotion Name",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "discount_pct",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "Discount Pct",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "english_promotion_type",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "English Promotion Type",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "english_promotion_category",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "English Promotion Category",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "start_date",
+          "description": null,
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "day",
+            "validity_params": null
+          },
+          "expr": null,
+          "metadata": null,
+          "label": "开始日期",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "end_date",
+          "description": null,
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "day",
+            "validity_params": null
+          },
+          "expr": null,
+          "metadata": null,
+          "label": "结束日期",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "min_qty",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "Min Qty",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "max_qty",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "Max Qty",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "label": "促销维度表",
+      "metadata": null,
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "name": "fact_finance",
+      "defaults": {
+        "agg_time_dimension": "finance_date"
+      },
+      "description": null,
+      "node_relation": {
+        "alias": "stg_adventureworks__fact_finance",
+        "schema_name": "public_staging",
+        "database": "metricsys",
+        "relation_name": "\"metricsys\".\"public_staging\".\"stg_adventureworks__fact_finance\""
+      },
+      "primary_entity": null,
+      "entities": [
+        {
+          "name": "finance_key",
+          "description": null,
+          "type": "primary",
+          "role": null,
+          "expr": "finance_key",
+          "metadata": null,
+          "label": "财务键",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "date_key",
+          "description": null,
+          "type": "foreign",
+          "role": null,
+          "expr": "date_key",
+          "metadata": null,
+          "label": "日期键",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "organization_key",
+          "description": null,
+          "type": "foreign",
+          "role": null,
+          "expr": "organization_key",
+          "metadata": null,
+          "label": "Organization Key",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "department_group_key",
+          "description": null,
+          "type": "foreign",
+          "role": null,
+          "expr": "department_group_key",
+          "metadata": null,
+          "label": "Department Group Key",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "scenario_key",
+          "description": null,
+          "type": "foreign",
+          "role": null,
+          "expr": "scenario_key",
+          "metadata": null,
+          "label": "Scenario Key",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "account_key",
+          "description": null,
+          "type": "foreign",
+          "role": null,
+          "expr": "account_key",
+          "metadata": null,
+          "label": "Account Key",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "measures": [
+        {
+          "name": "amount",
+          "agg": "sum",
+          "description": "财务金额总和",
+          "create_metric": false,
+          "expr": "amount",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "财务金额总和",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "amount_avg",
+          "agg": "average",
+          "description": "平均财务金额",
+          "create_metric": false,
+          "expr": "amount",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "平均财务金额",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "amount_count",
+          "agg": "count",
+          "description": "财务记录数量",
+          "create_metric": false,
+          "expr": "amount",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "财务记录数量",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "positive_amount",
+          "agg": "sum",
+          "description": "正数金额总和（收入）",
+          "create_metric": false,
+          "expr": "CASE WHEN amount > 0 THEN amount ELSE 0 END",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "正数金额总和（收入）",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "negative_amount",
+          "agg": "sum",
+          "description": "负数金额绝对值总和（支出）",
+          "create_metric": false,
+          "expr": "CASE WHEN amount < 0 THEN ABS(amount) ELSE 0 END",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "负数金额绝对值总和（支出）",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "finance_date",
+          "description": null,
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "day",
+            "validity_params": null
+          },
+          "expr": null,
+          "metadata": null,
+          "label": "finance 日期",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "label": "财务事实表",
+      "metadata": null,
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "name": "dim_geography",
+      "defaults": null,
+      "description": null,
+      "node_relation": {
+        "alias": "stg_adventureworks__dim_geography",
+        "schema_name": "public_staging",
+        "database": "metricsys",
+        "relation_name": "\"metricsys\".\"public_staging\".\"stg_adventureworks__dim_geography\""
+      },
+      "primary_entity": null,
+      "entities": [
+        {
+          "name": "geography_key",
+          "description": null,
+          "type": "primary",
+          "role": null,
+          "expr": null,
+          "metadata": null,
+          "label": "地理键",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "sales_territory",
+          "description": null,
+          "type": "foreign",
+          "role": null,
+          "expr": "sales_territory_key",
+          "metadata": null,
+          "label": "销售区域",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "measures": [],
+      "dimensions": [
+        {
+          "name": "city",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "城市",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "state_province_code",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "州/省代码",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "state_province_name",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "州/省名称",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "country_region_code",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "国家/地区代码",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "english_country_region_name",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "English Country Region Name",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "postal_code",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "邮政编码",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "label": "地理维度表",
+      "metadata": null,
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "name": "fact_survey_response",
+      "defaults": {
+        "agg_time_dimension": "survey_date"
+      },
+      "description": null,
+      "node_relation": {
+        "alias": "stg_adventureworks__fact_survey_response",
+        "schema_name": "public_staging",
+        "database": "metricsys",
+        "relation_name": "\"metricsys\".\"public_staging\".\"stg_adventureworks__fact_survey_response\""
+      },
+      "primary_entity": null,
+      "entities": [
+        {
+          "name": "survey_response_key",
+          "description": null,
+          "type": "primary",
+          "role": null,
+          "expr": "survey_response_key",
+          "metadata": null,
+          "label": "调查响应键",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "date_key",
+          "description": null,
+          "type": "foreign",
+          "role": null,
+          "expr": "date_key",
+          "metadata": null,
+          "label": "日期键",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "customer_key",
+          "description": null,
+          "type": "foreign",
+          "role": null,
+          "expr": "customer_key",
+          "metadata": null,
+          "label": "客户键",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "product_category_key",
+          "description": null,
+          "type": "foreign",
+          "role": null,
+          "expr": "product_category_key",
+          "metadata": null,
+          "label": "Product Category Key",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "product_subcategory_key",
+          "description": null,
+          "type": "foreign",
+          "role": null,
+          "expr": "product_subcategory_key",
+          "metadata": null,
+          "label": "Product Subcategory Key",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "measures": [
+        {
+          "name": "survey_count",
+          "agg": "count",
+          "description": "调查响应总数",
+          "create_metric": false,
+          "expr": "survey_response_key",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "调查响应总数",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "customer_count",
+          "agg": "count_distinct",
+          "description": "参与调查的客户数",
+          "create_metric": false,
+          "expr": "customer_key",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "参与调查的客户数",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "product_category_count",
+          "agg": "count_distinct",
+          "description": "涉及的产品类别数",
+          "create_metric": false,
+          "expr": "product_category_key",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "涉及的产品类别数",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "product_subcategory_count",
+          "agg": "count_distinct",
+          "description": "涉及的产品子类别数",
+          "create_metric": false,
+          "expr": "product_subcategory_key",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "涉及的产品子类别数",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "survey_date",
+          "description": null,
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "day",
+            "validity_params": null
+          },
+          "expr": null,
+          "metadata": null,
+          "label": "survey 日期",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "english_product_category_name",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "English Product Category Name",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "english_product_subcategory_name",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "English Product Subcategory Name",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "category_hierarchy",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "Category Hierarchy",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "label": "调查响应事实表",
+      "metadata": null,
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "name": "dim_currency",
+      "defaults": null,
+      "description": null,
+      "node_relation": {
+        "alias": "stg_adventureworks__dim_currency",
+        "schema_name": "public_staging",
+        "database": "metricsys",
+        "relation_name": "\"metricsys\".\"public_staging\".\"stg_adventureworks__dim_currency\""
+      },
+      "primary_entity": null,
+      "entities": [
+        {
+          "name": "currency_key",
+          "description": null,
+          "type": "primary",
+          "role": null,
+          "expr": null,
+          "metadata": null,
+          "label": "货币键",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "measures": [],
+      "dimensions": [
+        {
+          "name": "currency_alternate_key",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "currency alternate 键",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "currency_name",
+          "description": null,
+          "type": "categorical",
+          "is_partition": false,
+          "type_params": null,
+          "expr": null,
+          "metadata": null,
+          "label": "货币名称",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "label": "货币维度表",
+      "metadata": null,
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "name": "fact_product_inventory",
+      "defaults": {
+        "agg_time_dimension": "movement_date"
+      },
+      "description": null,
+      "node_relation": {
+        "alias": "stg_adventureworks__fact_product_inventory",
+        "schema_name": "public_staging",
+        "database": "metricsys",
+        "relation_name": "\"metricsys\".\"public_staging\".\"stg_adventureworks__fact_product_inventory\""
+      },
+      "primary_entity": null,
+      "entities": [
+        {
+          "name": "inventory_record",
+          "description": null,
+          "type": "primary",
+          "role": null,
+          "expr": "product_key || '_' || date_key::text",
+          "metadata": null,
+          "label": "Inventory Record",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "product_key",
+          "description": null,
+          "type": "foreign",
+          "role": null,
+          "expr": "product_key",
+          "metadata": null,
+          "label": "产品键",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "date_key",
+          "description": null,
+          "type": "foreign",
+          "role": null,
+          "expr": "date_key",
+          "metadata": null,
+          "label": "日期键",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "measures": [
+        {
+          "name": "units_in",
+          "agg": "sum",
+          "description": "入库数量总和",
+          "create_metric": false,
+          "expr": "units_in",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "入库数量总和",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "units_out",
+          "agg": "sum",
+          "description": "出库数量总和",
+          "create_metric": false,
+          "expr": "units_out",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "出库数量总和",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "units_balance",
+          "agg": "sum",
+          "description": "库存余额总和",
+          "create_metric": false,
+          "expr": "units_balance",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "库存余额总和",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "unit_cost",
+          "agg": "average",
+          "description": "平均单位成本",
+          "create_metric": false,
+          "expr": "unit_cost",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "平均单位成本",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "unit_cost_sum",
+          "agg": "sum",
+          "description": "单位成本总和",
+          "create_metric": false,
+          "expr": "unit_cost",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "单位成本总和",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "inventory_value",
+          "agg": "sum",
+          "description": "库存价值总和",
+          "create_metric": false,
+          "expr": "inventory_value",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "库存价值总和",
+          "config": {
+            "meta": {}
+          }
+        },
+        {
+          "name": "inventory_turnover",
+          "agg": "average",
+          "description": "库存周转率（出库/库存）",
+          "create_metric": false,
+          "expr": "CASE WHEN units_balance > 0 THEN units_out::float / units_balance ELSE 0 END",
+          "agg_params": null,
+          "metadata": null,
+          "non_additive_dimension": null,
+          "agg_time_dimension": null,
+          "label": "库存周转率（出库/库存）",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "dimensions": [
+        {
+          "name": "movement_date",
+          "description": null,
+          "type": "time",
+          "is_partition": false,
+          "type_params": {
+            "time_granularity": "day",
+            "validity_params": null
+          },
+          "expr": null,
+          "metadata": null,
+          "label": "movement 日期",
+          "config": {
+            "meta": {}
+          }
+        }
+      ],
+      "label": "产品库存事实表",
+      "metadata": null,
+      "config": {
+        "meta": {}
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "reseller_sales_amount"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "reseller_sales_amount"
+          }
+        ]
+      },
+      "name": "total_reseller_sales_amount",
+      "description": "经销商销售总金额",
+      "label": "经销商销售总额",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "response_rate"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "response_rate"
+          }
+        ]
+      },
+      "name": "average_response_rate",
+      "description": "平均自动响应率",
+      "label": "平均自动响应率",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "calls"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "calls"
+          }
+        ]
+      },
+      "name": "total_calls",
+      "description": "呼叫中心总呼叫数量",
+      "label": "总呼叫数",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "orders"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "orders"
+          }
+        ]
+      },
+      "name": "total_orders_from_calls",
+      "description": "通过呼叫产生的订单总数",
+      "label": "呼叫产生订单数",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "issue_rate"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "issue_rate"
+          }
+        ]
+      },
+      "name": "average_issue_rate",
+      "description": "平均问题提出率",
+      "label": "平均问题率",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "order_rate"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "order_rate"
+          }
+        ]
+      },
+      "name": "average_order_rate",
+      "description": "平均订单转化率",
+      "label": "平均订单转化率",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "yearly_income_avg"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "yearly_income_avg"
+          }
+        ]
+      },
+      "name": "average_customer_income",
+      "description": "客户年平均收入",
+      "label": "平均客户收入",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "customer_key_count"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "customer_key_count"
+          }
+        ]
+      },
+      "name": "customer_count_by_region",
+      "description": "按地理区域统计的客户数量",
+      "label": "按区域客户数",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "customer_key_count"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "customer_key_count"
+          }
+        ]
+      },
+      "name": "distinct_customers",
+      "description": "去重客户数量",
+      "label": "客户数",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "unit_price_discount_pct_avg"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "unit_price_discount_pct_avg"
+          }
+        ]
+      },
+      "name": "average_discount_pct",
+      "description": "平均折扣百分比",
+      "label": "平均折扣率",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "order_quantity_avg"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "order_quantity_avg"
+          }
+        ]
+      },
+      "name": "average_order_quantity",
+      "description": "平均每个订单行的商品数量",
+      "label": "平均订单数量",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "unit_price_avg"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "unit_price_avg"
+          }
+        ]
+      },
+      "name": "average_unit_price",
+      "description": "平均商品单价",
+      "label": "平均单价",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "product_key_count"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "product_key_count"
+          }
+        ]
+      },
+      "name": "distinct_products",
+      "description": "去重产品数量",
+      "label": "产品数",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "promotion_key_count"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "promotion_key_count"
+          }
+        ]
+      },
+      "name": "distinct_promotions",
+      "description": "去重促销活动数量",
+      "label": "促销活动数",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "unit_price_max"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "unit_price_max"
+          }
+        ]
+      },
+      "name": "max_unit_price",
+      "description": "最高商品单价",
+      "label": "最高单价",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "unit_price_min"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "unit_price_min"
+          }
+        ]
+      },
+      "name": "min_unit_price",
+      "description": "最低商品单价",
+      "label": "最低单价",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "discount_amount"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "discount_amount"
+          }
+        ]
+      },
+      "name": "total_discount_amount",
+      "description": "所有销售订单的总折扣金额",
+      "label": "总折扣金额",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "freight_amount"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "freight_amount"
+          }
+        ]
+      },
+      "name": "total_freight_amount",
+      "description": "所有销售订单的总运费",
+      "label": "总运费",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "order_quantity"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "order_quantity"
+          }
+        ]
+      },
+      "name": "total_order_quantity",
+      "description": "所有销售订单的总数量",
+      "label": "总订单数量",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "total_product_cost"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "total_product_cost"
+          }
+        ]
+      },
+      "name": "total_product_cost",
+      "description": "所有销售订单的总产品成本",
+      "label": "总产品成本",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "sales_amount"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "sales_amount"
+          }
+        ]
+      },
+      "name": "total_sales_amount",
+      "description": "所有销售订单的总金额",
+      "label": "总销售金额",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "tax_amount"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "tax_amount"
+          }
+        ]
+      },
+      "name": "total_tax_amount",
+      "description": "所有销售订单的总税费",
+      "label": "总税费",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "quota_per_employee"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "quota_per_employee"
+          }
+        ]
+      },
+      "name": "average_quota_per_employee",
+      "description": "平均每位员工的销售配额",
+      "label": "人均销售配额",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "monthly_quota"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "monthly_quota"
+          }
+        ]
+      },
+      "name": "total_monthly_quota",
+      "description": "月度配额总金额",
+      "label": "总月度配额",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "sales_amount_quota"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "sales_amount_quota"
+          }
+        ]
+      },
+      "name": "total_sales_quota",
+      "description": "销售配额总金额",
+      "label": "总销售配额",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "end_of_day_rate"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "end_of_day_rate"
+          }
+        ]
+      },
+      "name": "average_end_of_day_rate",
+      "description": "平均收盘汇率",
+      "label": "平均收盘汇率",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "average_rate"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "average_rate"
+          }
+        ]
+      },
+      "name": "average_exchange_rate",
+      "description": "平均汇率",
+      "label": "平均汇率",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "rate_change_pct"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "rate_change_pct"
+          }
+        ]
+      },
+      "name": "average_rate_change_pct",
+      "description": "平均汇率变化百分比",
+      "label": "平均汇率变化百分比",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "amount"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "amount"
+          }
+        ]
+      },
+      "name": "total_finance_amount",
+      "description": "财务总金额",
+      "label": "总财务金额",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "negative_amount"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "negative_amount"
+          }
+        ]
+      },
+      "name": "total_negative_finance_amount",
+      "description": "负数财务金额绝对值总和（支出）",
+      "label": "总支出金额",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "positive_amount"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "positive_amount"
+          }
+        ]
+      },
+      "name": "total_positive_finance_amount",
+      "description": "正数财务金额总和（收入）",
+      "label": "总收入金额",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "amount_avg"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "amount_avg"
+          }
+        ]
+      },
+      "name": "average_finance_amount",
+      "description": "平均每笔财务记录金额",
+      "label": "平均财务金额",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "survey_count"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "survey_count"
+          }
+        ]
+      },
+      "name": "total_survey_responses",
+      "description": "调查响应总数",
+      "label": "总调查响应数",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "customer_count"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "customer_count"
+          }
+        ]
+      },
+      "name": "distinct_customers_surveyed",
+      "description": "参与调查的客户数量",
+      "label": "参与调查客户数",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "product_category_count"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "product_category_count"
+          }
+        ]
+      },
+      "name": "distinct_product_categories_surveyed",
+      "description": "调查涉及的产品类别数量",
+      "label": "涉及产品类别数",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "product_subcategory_count"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "product_subcategory_count"
+          }
+        ]
+      },
+      "name": "distinct_product_subcategories_surveyed",
+      "description": "调查涉及的产品子类别数量",
+      "label": "涉及产品子类别数",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "inventory_turnover"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "inventory_turnover"
+          }
+        ]
+      },
+      "name": "average_inventory_turnover",
+      "description": "平均库存周转率",
+      "label": "平均库存周转率",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "inventory_value"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "inventory_value"
+          }
+        ]
+      },
+      "name": "total_inventory_value",
+      "description": "产品总库存价值",
+      "label": "总库存价值",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "units_in"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "units_in"
+          }
+        ]
+      },
+      "name": "total_units_in",
+      "description": "产品总入库数量",
+      "label": "总入库数量",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    },
+    {
+      "type_params": {
+        "is_private": false,
+        "measure": {
+          "join_to_timespine": false,
+          "name": "units_out"
+        },
+        "join_to_timespine": false,
+        "metrics": [],
+        "input_measures": [
+          {
+            "join_to_timespine": false,
+            "name": "units_out"
+          }
+        ]
+      },
+      "name": "total_units_out",
+      "description": "产品总出库数量",
+      "label": "总出库数量",
+      "type": "simple",
+      "config": {
+        "meta": {}
+      }
+    }
+  ],
+  "saved_queries": [],
+  "project_configuration": {
+    "time_spines": [
+      {
+        "node_relation": {
+          "alias": "time_spine",
+          "schema_name": "public_marts",
+          "database": "metricsys",
+          "relation_name": "\"metricsys\".\"public_marts\".\"time_spine\""
+        },
+        "primary_column": {
+          "name": "date_day",
+          "time_granularity": "day"
+        },
+        "custom_granularities": []
+      }
+    ]
+  }
+}
