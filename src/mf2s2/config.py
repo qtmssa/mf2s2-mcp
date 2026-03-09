@@ -42,7 +42,6 @@ class AppConfig:
     supersonic_metric_path: str
     supersonic_login_key: str
     supersonic_db_hex_key: str
-    dbt_target: str
     supersonic_username: str
     supersonic_password: str
     api_key: str
@@ -80,7 +79,6 @@ def load_config(env: dict[str, str] | None = None) -> AppConfig:
         "MF2S2_SUPERSONIC_DB_HEX_KEY",
         "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
     )
-    dbt_target = source.get("MF2S2_DBT_TARGET", "").strip()
     supersonic_username = source.get("MF2S2_SUPERSONIC_USERNAME", "")
     supersonic_password = source.get("MF2S2_SUPERSONIC_PASSWORD", "")
     api_key = source.get("MF2S2_API_KEY", "")
@@ -99,7 +97,6 @@ def load_config(env: dict[str, str] | None = None) -> AppConfig:
         supersonic_metric_path=supersonic_metric_path,
         supersonic_login_key=supersonic_login_key,
         supersonic_db_hex_key=supersonic_db_hex_key,
-        dbt_target=dbt_target,
         supersonic_username=supersonic_username,
         supersonic_password=supersonic_password,
         api_key=api_key,

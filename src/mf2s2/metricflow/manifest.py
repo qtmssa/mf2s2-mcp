@@ -18,8 +18,10 @@ class MetricFlowProject:
     semantic_models: list[dict[str, Any]]
     metrics: list[dict[str, Any]]
     saved_queries: list[dict[str, Any]]
+    project_configuration: dict[str, Any]
     time_spines: list[dict[str, Any]]
     source_files: list[Path]
+    manifest: dict[str, Any] | None = None  # 原始 manifest.json 内容
 
 
 def _ensure_file(path: Path, label: str) -> Path:
@@ -165,6 +167,9 @@ def build_metricflow_project(
     semantic_models_raw = _collect_items(semantic_manifest.get("semantic_models"))
     metrics_raw = _collect_items(semantic_manifest.get("metrics"))
     saved_queries_raw = _collect_items(semantic_manifest.get("saved_queries"))
+    project_configuration = semantic_manifest.get("project_configuration")
+    if not isinstance(project_configuration, dict):
+        project_configuration = {}
     time_spines_raw = _extract_time_spines(semantic_manifest)
 
     semantic_models, semantic_sources = _attach_source_paths(semantic_models_raw)
@@ -178,6 +183,11 @@ def build_metricflow_project(
     profile_name = _pick_text(metadata, ("profile_name", "profile"))
     if profile_name:
         dbt_project["profile"] = profile_name
+    else:
+        # build_metricflow_project 会合成 profiles（默认以 project_name 作为 profile key），
+        # 若 metadata 未显式提供 profile，则同步写回 dbt_project.profile，确保下游 importer 能选中正确 profile。
+        if isinstance(profiles, dict) and len(profiles) == 1:
+            dbt_project["profile"] = next(iter(profiles.keys()))
 
     source_files: list[Path] = []
     for item in semantic_sources + metric_sources + saved_sources + time_sources:
@@ -192,6 +202,8 @@ def build_metricflow_project(
         semantic_models=semantic_models,
         metrics=metrics,
         saved_queries=saved_queries,
+        project_configuration=project_configuration,
         time_spines=time_spines,
         source_files=source_files,
+        manifest=manifest,
     )

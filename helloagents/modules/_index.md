@@ -11,6 +11,7 @@
 | mcp | MCP 服务 | 🚧 | [mcp.md](./mcp.md) |
 | metricflow | MetricFlow YAML 读取 | 🚧 | [metricflow.md](./metricflow.md) |
 | mapping | MetricFlow → Supersonic 概念映射 | 🚧 | [mapping.md](./mapping.md) |
+| import_validation | 导入前严格预校验 | 🚧 | [import_validation.md](./import_validation.md) |
 | converter | 指标转换 | 🚧 | [converter.md](./converter.md) |
 | supersonic | Supersonic API 客户端 | 🚧 | [supersonic.md](./supersonic.md) |
 | compare | 导出结果对比 | 🚧 | [compare.md](./compare.md) |
@@ -22,6 +23,7 @@
 cli → config
 cli → metricflow → converter → supersonic
 mcp → config
+mcp → import_validation
 mcp → metricflow → mapping → supersonic
 mcp → supersonic → compare
 ```

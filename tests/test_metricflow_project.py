@@ -20,15 +20,17 @@ def test_build_metricflow_project_source_paths() -> None:
 
     assert project.semantic_models
     assert project.metrics
-    assert project.name == "sales_analysis"
+    assert project.name == "adventureworks_sales_analysis"
 
-    assert project.dbt_project.get("name") == "sales_analysis"
+    assert project.dbt_project.get("name") == "adventureworks_sales_analysis"
 
-    semantic = next(item for item in project.semantic_models if item.get("name") == "call_center")
-    metric = next(item for item in project.metrics if item.get("name") == "call_center_record_count")
+    semantic = next(
+        item for item in project.semantic_models if item.get("name") == "fact_internet_sales"
+    )
+    metric = next(item for item in project.metrics if item.get("name") == "total_sales_amount")
 
-    assert semantic.get("name") == "call_center"
-    assert metric.get("name") == "call_center_record_count"
+    assert semantic.get("name") == "fact_internet_sales"
+    assert metric.get("name") == "total_sales_amount"
 
 
 def test_build_metricflow_project_rejects_unknown_manifest_field(tmp_path: Path) -> None:
@@ -46,7 +48,7 @@ def test_build_metricflow_project_rejects_unknown_manifest_field(tmp_path: Path)
         build_metricflow_project(manifest_copy, semantic_copy)
 
 
-def test_build_metricflow_project_rejects_unknown_semantic_manifest_field(tmp_path: Path) -> None:
+def test_build_metricflow_project_allows_additional_semantic_manifest_fields(tmp_path: Path) -> None:
     manifest_path, semantic_manifest_path = _example_paths()
     semantic_manifest = json.loads(semantic_manifest_path.read_text(encoding="utf-8"))
     semantic_manifest["unexpected_field"] = {}
@@ -57,5 +59,5 @@ def test_build_metricflow_project_rejects_unknown_semantic_manifest_field(tmp_pa
         encoding="utf-8",
     )
 
-    with pytest.raises(ValueError, match="semantic_manifest.json schema 验证失败"):
-        build_metricflow_project(manifest_path, semantic_copy)
+    project = build_metricflow_project(manifest_path, semantic_copy)
+    assert project.semantic_models

@@ -1,0 +1,2165 @@
+{
+  "version": 1,
+  "domain": {
+    "name": "adventureworks_sales_analysis",
+    "bizName": "adventureworks_sales_analysis"
+  },
+  "datasets": [
+    {
+      "name": "adventureworks_sales_analysis_dataset",
+      "bizName": "adventureworks_sales_analysis_dataset",
+      "description": "MetricFlow dataset for adventureworks_sales_analysis",
+      "alias": null,
+      "queryConfig": {
+        "detailTypeDefaultConfig": {
+          "timeDefaultConfig": {
+            "unit": 1,
+            "period": "DAY",
+            "timeMode": "LAST"
+          },
+          "limit": 500
+        },
+        "aggregateTypeDefaultConfig": {
+          "timeDefaultConfig": {
+            "unit": 7,
+            "period": "DAY",
+            "timeMode": "RECENT"
+          },
+          "limit": 200
+        }
+      },
+      "admins": [],
+      "adminOrgs": [],
+      "dataSetModelConfigs": [
+        {
+          "modelBizName": "dim_customer",
+          "includesAll": true,
+          "metrics": [
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "average_customer_income",
+              "name": "平均客户收入"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "customer_count_by_region",
+              "name": "按区域客户数"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "distinct_customers",
+              "name": "客户数"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "average_discount_pct",
+              "name": "平均折扣率"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "average_order_quantity",
+              "name": "平均订单数量"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "average_unit_price",
+              "name": "平均单价"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "distinct_products",
+              "name": "产品数"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "distinct_promotions",
+              "name": "促销活动数"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "max_unit_price",
+              "name": "最高单价"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "min_unit_price",
+              "name": "最低单价"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "total_discount_amount",
+              "name": "总折扣金额"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "total_freight_amount",
+              "name": "总运费"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "total_order_quantity",
+              "name": "总订单数量"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "total_product_cost",
+              "name": "总产品成本"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "total_sales_amount",
+              "name": "总销售金额"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "total_tax_amount",
+              "name": "总税费"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "reseller_total_discount_amount",
+              "name": "经销商折扣金额总和"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "reseller_total_order_quantity",
+              "name": "经销商订单数量总和"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "reseller_total_tax_amount",
+              "name": "经销商税费总和"
+            }
+          ],
+          "dimensions": [
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__address_line1",
+              "name": "地址行1"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__address_line2",
+              "name": "地址行2"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__birth_date",
+              "name": "出生日期"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__commute_distance",
+              "name": "通勤距离"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__customer_alternate_key",
+              "name": "客户备用键"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__customer_key",
+              "name": "客户键"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__date_first_purchase",
+              "name": "首次购买日期"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__email_address",
+              "name": "电子邮件地址"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__english_education",
+              "name": "英语教育程度"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__english_occupation",
+              "name": "英语职业"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__first_name",
+              "name": "名字"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__gender",
+              "name": "性别"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__geography_key",
+              "name": "地理"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__house_owner_flag",
+              "name": "房主标志"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__last_name",
+              "name": "姓氏"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__marital_status",
+              "name": "婚姻状况"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__middle_name",
+              "name": "中间名"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__name_style",
+              "name": "姓名样式"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__number_cars_owned",
+              "name": "拥有汽车数"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__number_children_at_home",
+              "name": "在家子女数"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__phone",
+              "name": "电话"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__suffix",
+              "name": "后缀"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__title",
+              "name": "称谓"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__total_children",
+              "name": "子女总数"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__yearly_income",
+              "name": "年收入"
+            },
+            {
+              "modelBizName": "dim_date",
+              "bizName": "dim_date__calendar_quarter",
+              "name": "Calendar_Quarter"
+            },
+            {
+              "modelBizName": "dim_date",
+              "bizName": "dim_date__calendar_year",
+              "name": "Calendar_Year"
+            },
+            {
+              "modelBizName": "dim_date",
+              "bizName": "dim_date__date_key",
+              "name": "日期键"
+            },
+            {
+              "modelBizName": "dim_date",
+              "bizName": "dim_date__english_month_name",
+              "name": "English_Month_Name"
+            },
+            {
+              "modelBizName": "dim_date",
+              "bizName": "dim_date__fiscal_year",
+              "name": "Fiscal_Year"
+            },
+            {
+              "modelBizName": "dim_date",
+              "bizName": "dim_date__full_date_alternate_key",
+              "name": "full_date_alternate_键"
+            },
+            {
+              "modelBizName": "dim_product",
+              "bizName": "dim_product__color",
+              "name": "Color"
+            },
+            {
+              "modelBizName": "dim_product",
+              "bizName": "dim_product__english_product_name",
+              "name": "产品英文名称"
+            },
+            {
+              "modelBizName": "dim_product",
+              "bizName": "dim_product__product_key",
+              "name": "产品键"
+            },
+            {
+              "modelBizName": "dim_product",
+              "bizName": "dim_product__product_subcategory_key",
+              "name": "产品子类别"
+            },
+            {
+              "modelBizName": "dim_product",
+              "bizName": "dim_product__size",
+              "name": "尺寸"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__carrier_tracking_number",
+              "name": "承运商跟踪号"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__currency_key",
+              "name": "货币"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__customer_key",
+              "name": "客户"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__customer_po_number",
+              "name": "客户采购订单号"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__due_date",
+              "name": "到期日期"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__order_date",
+              "name": "订单日期"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__product_key",
+              "name": "产品"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__promotion_key",
+              "name": "促销"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__revision_number",
+              "name": "修订号"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__sales_order_line_number",
+              "name": "销售订单行号"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__sales_order_number",
+              "name": "销售订单号"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__sales_order_number_||_'_'_||_sales_order_line_number::text",
+              "name": "销售订单行"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__sales_territory_key",
+              "name": "销售区域"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__ship_date",
+              "name": "发货日期"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__carrier_tracking_number",
+              "name": "承运商跟踪号"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__customer_po_number",
+              "name": "客户采购订单号"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__due_date",
+              "name": "到期日期"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__employee_key",
+              "name": "员工"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__order_date",
+              "name": "订单日期"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__product_key",
+              "name": "产品"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__reseller_key",
+              "name": "经销商"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__revision_number",
+              "name": "修订号"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__sales_order_line_number",
+              "name": "销售订单行号"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__sales_order_number",
+              "name": "销售订单号"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__sales_order_number_||_'_'_||_sales_order_line_number::text",
+              "name": "经销商销售订单行"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__sales_territory_key",
+              "name": "销售区域"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__ship_date",
+              "name": "发货日期"
+            }
+          ]
+        },
+        {
+          "modelBizName": "dim_date",
+          "includesAll": true,
+          "metrics": [
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "average_customer_income",
+              "name": "平均客户收入"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "customer_count_by_region",
+              "name": "按区域客户数"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "distinct_customers",
+              "name": "客户数"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "average_discount_pct",
+              "name": "平均折扣率"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "average_order_quantity",
+              "name": "平均订单数量"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "average_unit_price",
+              "name": "平均单价"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "distinct_products",
+              "name": "产品数"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "distinct_promotions",
+              "name": "促销活动数"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "max_unit_price",
+              "name": "最高单价"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "min_unit_price",
+              "name": "最低单价"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "total_discount_amount",
+              "name": "总折扣金额"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "total_freight_amount",
+              "name": "总运费"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "total_order_quantity",
+              "name": "总订单数量"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "total_product_cost",
+              "name": "总产品成本"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "total_sales_amount",
+              "name": "总销售金额"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "total_tax_amount",
+              "name": "总税费"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "reseller_total_discount_amount",
+              "name": "经销商折扣金额总和"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "reseller_total_order_quantity",
+              "name": "经销商订单数量总和"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "reseller_total_tax_amount",
+              "name": "经销商税费总和"
+            }
+          ],
+          "dimensions": [
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__address_line1",
+              "name": "地址行1"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__address_line2",
+              "name": "地址行2"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__birth_date",
+              "name": "出生日期"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__commute_distance",
+              "name": "通勤距离"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__customer_alternate_key",
+              "name": "客户备用键"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__customer_key",
+              "name": "客户键"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__date_first_purchase",
+              "name": "首次购买日期"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__email_address",
+              "name": "电子邮件地址"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__english_education",
+              "name": "英语教育程度"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__english_occupation",
+              "name": "英语职业"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__first_name",
+              "name": "名字"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__gender",
+              "name": "性别"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__geography_key",
+              "name": "地理"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__house_owner_flag",
+              "name": "房主标志"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__last_name",
+              "name": "姓氏"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__marital_status",
+              "name": "婚姻状况"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__middle_name",
+              "name": "中间名"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__name_style",
+              "name": "姓名样式"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__number_cars_owned",
+              "name": "拥有汽车数"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__number_children_at_home",
+              "name": "在家子女数"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__phone",
+              "name": "电话"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__suffix",
+              "name": "后缀"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__title",
+              "name": "称谓"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__total_children",
+              "name": "子女总数"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__yearly_income",
+              "name": "年收入"
+            },
+            {
+              "modelBizName": "dim_date",
+              "bizName": "dim_date__calendar_quarter",
+              "name": "Calendar_Quarter"
+            },
+            {
+              "modelBizName": "dim_date",
+              "bizName": "dim_date__calendar_year",
+              "name": "Calendar_Year"
+            },
+            {
+              "modelBizName": "dim_date",
+              "bizName": "dim_date__date_key",
+              "name": "日期键"
+            },
+            {
+              "modelBizName": "dim_date",
+              "bizName": "dim_date__english_month_name",
+              "name": "English_Month_Name"
+            },
+            {
+              "modelBizName": "dim_date",
+              "bizName": "dim_date__fiscal_year",
+              "name": "Fiscal_Year"
+            },
+            {
+              "modelBizName": "dim_date",
+              "bizName": "dim_date__full_date_alternate_key",
+              "name": "full_date_alternate_键"
+            },
+            {
+              "modelBizName": "dim_product",
+              "bizName": "dim_product__color",
+              "name": "Color"
+            },
+            {
+              "modelBizName": "dim_product",
+              "bizName": "dim_product__english_product_name",
+              "name": "产品英文名称"
+            },
+            {
+              "modelBizName": "dim_product",
+              "bizName": "dim_product__product_key",
+              "name": "产品键"
+            },
+            {
+              "modelBizName": "dim_product",
+              "bizName": "dim_product__product_subcategory_key",
+              "name": "产品子类别"
+            },
+            {
+              "modelBizName": "dim_product",
+              "bizName": "dim_product__size",
+              "name": "尺寸"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__carrier_tracking_number",
+              "name": "承运商跟踪号"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__currency_key",
+              "name": "货币"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__customer_key",
+              "name": "客户"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__customer_po_number",
+              "name": "客户采购订单号"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__due_date",
+              "name": "到期日期"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__order_date",
+              "name": "订单日期"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__product_key",
+              "name": "产品"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__promotion_key",
+              "name": "促销"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__revision_number",
+              "name": "修订号"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__sales_order_line_number",
+              "name": "销售订单行号"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__sales_order_number",
+              "name": "销售订单号"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__sales_order_number_||_'_'_||_sales_order_line_number::text",
+              "name": "销售订单行"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__sales_territory_key",
+              "name": "销售区域"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__ship_date",
+              "name": "发货日期"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__carrier_tracking_number",
+              "name": "承运商跟踪号"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__customer_po_number",
+              "name": "客户采购订单号"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__due_date",
+              "name": "到期日期"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__employee_key",
+              "name": "员工"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__order_date",
+              "name": "订单日期"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__product_key",
+              "name": "产品"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__reseller_key",
+              "name": "经销商"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__revision_number",
+              "name": "修订号"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__sales_order_line_number",
+              "name": "销售订单行号"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__sales_order_number",
+              "name": "销售订单号"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__sales_order_number_||_'_'_||_sales_order_line_number::text",
+              "name": "经销商销售订单行"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__sales_territory_key",
+              "name": "销售区域"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__ship_date",
+              "name": "发货日期"
+            }
+          ]
+        },
+        {
+          "modelBizName": "dim_product",
+          "includesAll": true,
+          "metrics": [
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "average_customer_income",
+              "name": "平均客户收入"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "customer_count_by_region",
+              "name": "按区域客户数"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "distinct_customers",
+              "name": "客户数"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "average_discount_pct",
+              "name": "平均折扣率"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "average_order_quantity",
+              "name": "平均订单数量"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "average_unit_price",
+              "name": "平均单价"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "distinct_products",
+              "name": "产品数"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "distinct_promotions",
+              "name": "促销活动数"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "max_unit_price",
+              "name": "最高单价"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "min_unit_price",
+              "name": "最低单价"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "total_discount_amount",
+              "name": "总折扣金额"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "total_freight_amount",
+              "name": "总运费"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "total_order_quantity",
+              "name": "总订单数量"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "total_product_cost",
+              "name": "总产品成本"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "total_sales_amount",
+              "name": "总销售金额"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "total_tax_amount",
+              "name": "总税费"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "reseller_total_discount_amount",
+              "name": "经销商折扣金额总和"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "reseller_total_order_quantity",
+              "name": "经销商订单数量总和"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "reseller_total_tax_amount",
+              "name": "经销商税费总和"
+            }
+          ],
+          "dimensions": [
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__address_line1",
+              "name": "地址行1"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__address_line2",
+              "name": "地址行2"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__birth_date",
+              "name": "出生日期"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__commute_distance",
+              "name": "通勤距离"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__customer_alternate_key",
+              "name": "客户备用键"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__customer_key",
+              "name": "客户键"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__date_first_purchase",
+              "name": "首次购买日期"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__email_address",
+              "name": "电子邮件地址"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__english_education",
+              "name": "英语教育程度"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__english_occupation",
+              "name": "英语职业"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__first_name",
+              "name": "名字"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__gender",
+              "name": "性别"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__geography_key",
+              "name": "地理"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__house_owner_flag",
+              "name": "房主标志"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__last_name",
+              "name": "姓氏"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__marital_status",
+              "name": "婚姻状况"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__middle_name",
+              "name": "中间名"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__name_style",
+              "name": "姓名样式"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__number_cars_owned",
+              "name": "拥有汽车数"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__number_children_at_home",
+              "name": "在家子女数"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__phone",
+              "name": "电话"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__suffix",
+              "name": "后缀"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__title",
+              "name": "称谓"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__total_children",
+              "name": "子女总数"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__yearly_income",
+              "name": "年收入"
+            },
+            {
+              "modelBizName": "dim_date",
+              "bizName": "dim_date__calendar_quarter",
+              "name": "Calendar_Quarter"
+            },
+            {
+              "modelBizName": "dim_date",
+              "bizName": "dim_date__calendar_year",
+              "name": "Calendar_Year"
+            },
+            {
+              "modelBizName": "dim_date",
+              "bizName": "dim_date__date_key",
+              "name": "日期键"
+            },
+            {
+              "modelBizName": "dim_date",
+              "bizName": "dim_date__english_month_name",
+              "name": "English_Month_Name"
+            },
+            {
+              "modelBizName": "dim_date",
+              "bizName": "dim_date__fiscal_year",
+              "name": "Fiscal_Year"
+            },
+            {
+              "modelBizName": "dim_date",
+              "bizName": "dim_date__full_date_alternate_key",
+              "name": "full_date_alternate_键"
+            },
+            {
+              "modelBizName": "dim_product",
+              "bizName": "dim_product__color",
+              "name": "Color"
+            },
+            {
+              "modelBizName": "dim_product",
+              "bizName": "dim_product__english_product_name",
+              "name": "产品英文名称"
+            },
+            {
+              "modelBizName": "dim_product",
+              "bizName": "dim_product__product_key",
+              "name": "产品键"
+            },
+            {
+              "modelBizName": "dim_product",
+              "bizName": "dim_product__product_subcategory_key",
+              "name": "产品子类别"
+            },
+            {
+              "modelBizName": "dim_product",
+              "bizName": "dim_product__size",
+              "name": "尺寸"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__carrier_tracking_number",
+              "name": "承运商跟踪号"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__currency_key",
+              "name": "货币"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__customer_key",
+              "name": "客户"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__customer_po_number",
+              "name": "客户采购订单号"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__due_date",
+              "name": "到期日期"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__order_date",
+              "name": "订单日期"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__product_key",
+              "name": "产品"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__promotion_key",
+              "name": "促销"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__revision_number",
+              "name": "修订号"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__sales_order_line_number",
+              "name": "销售订单行号"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__sales_order_number",
+              "name": "销售订单号"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__sales_order_number_||_'_'_||_sales_order_line_number::text",
+              "name": "销售订单行"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__sales_territory_key",
+              "name": "销售区域"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__ship_date",
+              "name": "发货日期"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__carrier_tracking_number",
+              "name": "承运商跟踪号"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__customer_po_number",
+              "name": "客户采购订单号"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__due_date",
+              "name": "到期日期"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__employee_key",
+              "name": "员工"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__order_date",
+              "name": "订单日期"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__product_key",
+              "name": "产品"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__reseller_key",
+              "name": "经销商"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__revision_number",
+              "name": "修订号"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__sales_order_line_number",
+              "name": "销售订单行号"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__sales_order_number",
+              "name": "销售订单号"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__sales_order_number_||_'_'_||_sales_order_line_number::text",
+              "name": "经销商销售订单行"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__sales_territory_key",
+              "name": "销售区域"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__ship_date",
+              "name": "发货日期"
+            }
+          ]
+        },
+        {
+          "modelBizName": "fact_internet_sales",
+          "includesAll": true,
+          "metrics": [
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "average_customer_income",
+              "name": "平均客户收入"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "customer_count_by_region",
+              "name": "按区域客户数"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "distinct_customers",
+              "name": "客户数"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "average_discount_pct",
+              "name": "平均折扣率"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "average_order_quantity",
+              "name": "平均订单数量"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "average_unit_price",
+              "name": "平均单价"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "distinct_products",
+              "name": "产品数"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "distinct_promotions",
+              "name": "促销活动数"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "max_unit_price",
+              "name": "最高单价"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "min_unit_price",
+              "name": "最低单价"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "total_discount_amount",
+              "name": "总折扣金额"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "total_freight_amount",
+              "name": "总运费"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "total_order_quantity",
+              "name": "总订单数量"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "total_product_cost",
+              "name": "总产品成本"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "total_sales_amount",
+              "name": "总销售金额"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "total_tax_amount",
+              "name": "总税费"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "reseller_total_discount_amount",
+              "name": "经销商折扣金额总和"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "reseller_total_order_quantity",
+              "name": "经销商订单数量总和"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "reseller_total_tax_amount",
+              "name": "经销商税费总和"
+            }
+          ],
+          "dimensions": [
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__address_line1",
+              "name": "地址行1"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__address_line2",
+              "name": "地址行2"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__birth_date",
+              "name": "出生日期"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__commute_distance",
+              "name": "通勤距离"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__customer_alternate_key",
+              "name": "客户备用键"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__customer_key",
+              "name": "客户键"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__date_first_purchase",
+              "name": "首次购买日期"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__email_address",
+              "name": "电子邮件地址"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__english_education",
+              "name": "英语教育程度"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__english_occupation",
+              "name": "英语职业"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__first_name",
+              "name": "名字"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__gender",
+              "name": "性别"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__geography_key",
+              "name": "地理"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__house_owner_flag",
+              "name": "房主标志"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__last_name",
+              "name": "姓氏"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__marital_status",
+              "name": "婚姻状况"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__middle_name",
+              "name": "中间名"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__name_style",
+              "name": "姓名样式"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__number_cars_owned",
+              "name": "拥有汽车数"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__number_children_at_home",
+              "name": "在家子女数"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__phone",
+              "name": "电话"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__suffix",
+              "name": "后缀"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__title",
+              "name": "称谓"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__total_children",
+              "name": "子女总数"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__yearly_income",
+              "name": "年收入"
+            },
+            {
+              "modelBizName": "dim_date",
+              "bizName": "dim_date__calendar_quarter",
+              "name": "Calendar_Quarter"
+            },
+            {
+              "modelBizName": "dim_date",
+              "bizName": "dim_date__calendar_year",
+              "name": "Calendar_Year"
+            },
+            {
+              "modelBizName": "dim_date",
+              "bizName": "dim_date__date_key",
+              "name": "日期键"
+            },
+            {
+              "modelBizName": "dim_date",
+              "bizName": "dim_date__english_month_name",
+              "name": "English_Month_Name"
+            },
+            {
+              "modelBizName": "dim_date",
+              "bizName": "dim_date__fiscal_year",
+              "name": "Fiscal_Year"
+            },
+            {
+              "modelBizName": "dim_date",
+              "bizName": "dim_date__full_date_alternate_key",
+              "name": "full_date_alternate_键"
+            },
+            {
+              "modelBizName": "dim_product",
+              "bizName": "dim_product__color",
+              "name": "Color"
+            },
+            {
+              "modelBizName": "dim_product",
+              "bizName": "dim_product__english_product_name",
+              "name": "产品英文名称"
+            },
+            {
+              "modelBizName": "dim_product",
+              "bizName": "dim_product__product_key",
+              "name": "产品键"
+            },
+            {
+              "modelBizName": "dim_product",
+              "bizName": "dim_product__product_subcategory_key",
+              "name": "产品子类别"
+            },
+            {
+              "modelBizName": "dim_product",
+              "bizName": "dim_product__size",
+              "name": "尺寸"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__carrier_tracking_number",
+              "name": "承运商跟踪号"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__currency_key",
+              "name": "货币"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__customer_key",
+              "name": "客户"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__customer_po_number",
+              "name": "客户采购订单号"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__due_date",
+              "name": "到期日期"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__order_date",
+              "name": "订单日期"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__product_key",
+              "name": "产品"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__promotion_key",
+              "name": "促销"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__revision_number",
+              "name": "修订号"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__sales_order_line_number",
+              "name": "销售订单行号"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__sales_order_number",
+              "name": "销售订单号"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__sales_order_number_||_'_'_||_sales_order_line_number::text",
+              "name": "销售订单行"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__sales_territory_key",
+              "name": "销售区域"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__ship_date",
+              "name": "发货日期"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__carrier_tracking_number",
+              "name": "承运商跟踪号"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__customer_po_number",
+              "name": "客户采购订单号"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__due_date",
+              "name": "到期日期"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__employee_key",
+              "name": "员工"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__order_date",
+              "name": "订单日期"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__product_key",
+              "name": "产品"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__reseller_key",
+              "name": "经销商"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__revision_number",
+              "name": "修订号"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__sales_order_line_number",
+              "name": "销售订单行号"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__sales_order_number",
+              "name": "销售订单号"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__sales_order_number_||_'_'_||_sales_order_line_number::text",
+              "name": "经销商销售订单行"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__sales_territory_key",
+              "name": "销售区域"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__ship_date",
+              "name": "发货日期"
+            }
+          ]
+        },
+        {
+          "modelBizName": "fact_reseller_sales",
+          "includesAll": true,
+          "metrics": [
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "average_customer_income",
+              "name": "平均客户收入"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "customer_count_by_region",
+              "name": "按区域客户数"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "distinct_customers",
+              "name": "客户数"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "average_discount_pct",
+              "name": "平均折扣率"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "average_order_quantity",
+              "name": "平均订单数量"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "average_unit_price",
+              "name": "平均单价"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "distinct_products",
+              "name": "产品数"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "distinct_promotions",
+              "name": "促销活动数"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "max_unit_price",
+              "name": "最高单价"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "min_unit_price",
+              "name": "最低单价"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "total_discount_amount",
+              "name": "总折扣金额"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "total_freight_amount",
+              "name": "总运费"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "total_order_quantity",
+              "name": "总订单数量"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "total_product_cost",
+              "name": "总产品成本"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "total_sales_amount",
+              "name": "总销售金额"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "total_tax_amount",
+              "name": "总税费"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "reseller_total_discount_amount",
+              "name": "经销商折扣金额总和"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "reseller_total_order_quantity",
+              "name": "经销商订单数量总和"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "reseller_total_tax_amount",
+              "name": "经销商税费总和"
+            }
+          ],
+          "dimensions": [
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__address_line1",
+              "name": "地址行1"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__address_line2",
+              "name": "地址行2"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__birth_date",
+              "name": "出生日期"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__commute_distance",
+              "name": "通勤距离"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__customer_alternate_key",
+              "name": "客户备用键"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__customer_key",
+              "name": "客户键"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__date_first_purchase",
+              "name": "首次购买日期"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__email_address",
+              "name": "电子邮件地址"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__english_education",
+              "name": "英语教育程度"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__english_occupation",
+              "name": "英语职业"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__first_name",
+              "name": "名字"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__gender",
+              "name": "性别"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__geography_key",
+              "name": "地理"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__house_owner_flag",
+              "name": "房主标志"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__last_name",
+              "name": "姓氏"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__marital_status",
+              "name": "婚姻状况"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__middle_name",
+              "name": "中间名"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__name_style",
+              "name": "姓名样式"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__number_cars_owned",
+              "name": "拥有汽车数"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__number_children_at_home",
+              "name": "在家子女数"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__phone",
+              "name": "电话"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__suffix",
+              "name": "后缀"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__title",
+              "name": "称谓"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__total_children",
+              "name": "子女总数"
+            },
+            {
+              "modelBizName": "dim_customer",
+              "bizName": "dim_customer__yearly_income",
+              "name": "年收入"
+            },
+            {
+              "modelBizName": "dim_date",
+              "bizName": "dim_date__calendar_quarter",
+              "name": "Calendar_Quarter"
+            },
+            {
+              "modelBizName": "dim_date",
+              "bizName": "dim_date__calendar_year",
+              "name": "Calendar_Year"
+            },
+            {
+              "modelBizName": "dim_date",
+              "bizName": "dim_date__date_key",
+              "name": "日期键"
+            },
+            {
+              "modelBizName": "dim_date",
+              "bizName": "dim_date__english_month_name",
+              "name": "English_Month_Name"
+            },
+            {
+              "modelBizName": "dim_date",
+              "bizName": "dim_date__fiscal_year",
+              "name": "Fiscal_Year"
+            },
+            {
+              "modelBizName": "dim_date",
+              "bizName": "dim_date__full_date_alternate_key",
+              "name": "full_date_alternate_键"
+            },
+            {
+              "modelBizName": "dim_product",
+              "bizName": "dim_product__color",
+              "name": "Color"
+            },
+            {
+              "modelBizName": "dim_product",
+              "bizName": "dim_product__english_product_name",
+              "name": "产品英文名称"
+            },
+            {
+              "modelBizName": "dim_product",
+              "bizName": "dim_product__product_key",
+              "name": "产品键"
+            },
+            {
+              "modelBizName": "dim_product",
+              "bizName": "dim_product__product_subcategory_key",
+              "name": "产品子类别"
+            },
+            {
+              "modelBizName": "dim_product",
+              "bizName": "dim_product__size",
+              "name": "尺寸"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__carrier_tracking_number",
+              "name": "承运商跟踪号"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__currency_key",
+              "name": "货币"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__customer_key",
+              "name": "客户"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__customer_po_number",
+              "name": "客户采购订单号"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__due_date",
+              "name": "到期日期"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__order_date",
+              "name": "订单日期"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__product_key",
+              "name": "产品"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__promotion_key",
+              "name": "促销"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__revision_number",
+              "name": "修订号"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__sales_order_line_number",
+              "name": "销售订单行号"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__sales_order_number",
+              "name": "销售订单号"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__sales_order_number_||_'_'_||_sales_order_line_number::text",
+              "name": "销售订单行"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__sales_territory_key",
+              "name": "销售区域"
+            },
+            {
+              "modelBizName": "fact_internet_sales",
+              "bizName": "fact_internet_sales__ship_date",
+              "name": "发货日期"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__carrier_tracking_number",
+              "name": "承运商跟踪号"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__customer_po_number",
+              "name": "客户采购订单号"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__due_date",
+              "name": "到期日期"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__employee_key",
+              "name": "员工"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__order_date",
+              "name": "订单日期"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__product_key",
+              "name": "产品"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__reseller_key",
+              "name": "经销商"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__revision_number",
+              "name": "修订号"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__sales_order_line_number",
+              "name": "销售订单行号"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__sales_order_number",
+              "name": "销售订单号"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__sales_order_number_||_'_'_||_sales_order_line_number::text",
+              "name": "经销商销售订单行"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__sales_territory_key",
+              "name": "销售区域"
+            },
+            {
+              "modelBizName": "fact_reseller_sales",
+              "bizName": "fact_reseller_sales__ship_date",
+              "name": "发货日期"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "model_relas": [
+    {
+      "fromModelBizName": "fact_internet_sales",
+      "toModelBizName": "dim_customer",
+      "joinType": "LEFT",
+      "joinConditions": [
+        {
+          "leftField": "customer_key",
+          "operator": "=",
+          "rightField": "customer_key"
+        }
+      ]
+    },
+    {
+      "fromModelBizName": "fact_internet_sales",
+      "toModelBizName": "dim_product",
+      "joinType": "LEFT",
+      "joinConditions": [
+        {
+          "leftField": "product_key",
+          "operator": "=",
+          "rightField": "product_key"
+        }
+      ]
+    },
+    {
+      "fromModelBizName": "fact_reseller_sales",
+      "toModelBizName": "dim_product",
+      "joinType": "LEFT",
+      "joinConditions": [
+        {
+          "leftField": "product_key",
+          "operator": "=",
+          "rightField": "product_key"
+        }
+      ]
+    }
+  ]
+}

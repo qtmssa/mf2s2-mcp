@@ -11,3 +11,7 @@ dist/
 build/
 *.egg-info/
 .env
+
+mf2s2_inbox/
+helloagents/
+.claude/

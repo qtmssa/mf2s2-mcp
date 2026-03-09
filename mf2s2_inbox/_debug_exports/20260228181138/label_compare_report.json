@@ -1,0 +1,8 @@
+{
+  "expected": "metricflow\\examples\\semantic_manifest.json",
+  "actual": "mf2s2_inbox\\_debug_exports\\20260228181138\\semantic_manifest.json",
+  "domain": "adventureworks_sales_analysis",
+  "total_cjk_labels_compared": 0,
+  "mismatch_count": 0,
+  "mismatches": []
+}
