@@ -64,6 +64,8 @@ mf2s2 import --metricflow-path "metricflow/examples/models/sales_model/metrics.y
 ### MCP 服务
 
 ```bash
+mf2s2
+# 等价于
 mf2s2 serve
 ```
 
