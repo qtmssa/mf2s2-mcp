@@ -1,0 +1,85 @@
+schema_version: 1
+updated_at: 2026-03-17
+project: mf2s2-mcp
+
+entry_points:
+  - path: src/mf2s2/cli.py
+    kind: runtime
+    role: CLI 与默认 serve 入口，串起 convert、import、serve 三条路径
+  - path: src/mf2s2/mcp_server.py
+    kind: runtime
+    role: FastMCP 服务启动入口
+  - path: scripts/doctor.sh
+    kind: validation
+    role: 最小环境、目录与 Supersonic 相关变量检查入口
+  - path: scripts/smoke.sh
+    kind: validation
+    role: 默认 smoke 入口，通过 uv 执行最小 pytest
+
+core_services:
+  - name: cli_and_startup
+    paths:
+      - src/mf2s2/cli.py
+      - src/mf2s2/config.py
+    responsibility: 命令分发、配置装配、Supersonic 预检与服务启动
+  - name: metricflow_loading
+    paths:
+      - src/mf2s2/metricflow
+    responsibility: manifest 与 semantic_manifest 读取、schema 校验与 MetricFlow 装载
+  - name: conversion_and_validation
+    paths:
+      - src/mf2s2/converter.py
+      - src/mf2s2/mapping.py
+      - src/mf2s2/compare.py
+      - src/mf2s2/import_validation.py
+    responsibility: MetricFlow 指标转换、映射、导入前校验与结果比对
+  - name: supersonic_adapter
+    paths:
+      - src/mf2s2/supersonic
+    responsibility: Supersonic 登录、导入、导出、回退与引用迁移
+
+high_risk_paths:
+  - path: src/mf2s2/supersonic
+    reason: 直接影响登录、导入、回退和引用迁移
+  - path: src/mf2s2/metricflow
+    reason: 直接影响 manifest/semantic_manifest 装载与校验
+  - path: src/mf2s2/cli.py
+    reason: 变更会同时影响 convert、import、serve 三条入口
+  - path: metricflow/examples
+    reason: 是桥接链路样例基线，误改会破坏导入基准
+  - path: mf2s2_inbox
+    reason: 包含导入归档与恢复快照，错误改动会放大回滚风险
+
+common_change_paths:
+  - path: src/mf2s2
+    reason: 转换、导入、配置与服务主逻辑都集中在这里
+  - path: src/mf2s2/metricflow
+    reason: MetricFlow 装载和 schema 校验需求常在这里推进
+  - path: src/mf2s2/supersonic
+    reason: Supersonic 导入、回退和迁移逻辑常随主线迭代
+  - path: tests
+    reason: 配置与桥接链路修复通常需要同步补最小回归
+
+avoid_auto_change_paths:
+  - path: metricflow/examples/manifest.json
+    reason: 是当前桥接样例基线，不要无需求自动覆盖
+  - path: metricflow/examples/semantic_manifest.json
+    reason: 是当前桥接样例基线，不要无需求自动覆盖
+  - path: mf2s2_inbox/_restore_snapshots
+    reason: 属于回退资产，不应被自动清理或批量修改
+  - path: mf2s2_inbox
+    reason: 包含导入归档与调试产物，删除或覆盖前必须先确认用途
+
+verification_entrypoints:
+  - command: bash scripts/doctor.sh
+    status: 已验证
+    note: 2026-03-17 当前环境执行通过
+  - command: bash scripts/smoke.sh
+    status: 已验证
+    note: 2026-03-17 当前环境执行通过，2 passed
+  - command: mf2s2 serve
+    status: 未验证
+    note: 真实服务入口，启动前会做 Supersonic 预检
+  - command: mf2s2 import --metricflow-path ...
+    status: 未验证
+    note: 真实导入入口，需准备 .env 与 Supersonic 凭据

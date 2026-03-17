@@ -1,0 +1,190 @@
+{
+  "project": "mf2s2-mcp",
+  "generated_at": "2026-03-17",
+  "status_summary": {
+    "effective": 6,
+    "implemented": 0,
+    "obsolete": 0,
+    "uncategorized_sessions": 12
+  },
+  "sources": {
+    "human_indexes": [
+      "mf2s2-mcp/pr/00-项目基线.md",
+      "mf2s2-mcp/pr/01-当前有效需求索引.md",
+      "mf2s2-mcp/pr/02-已实现需求索引.md",
+      "mf2s2-mcp/pr/03-已过时需求索引.md",
+      "mf2s2-mcp/pr/04-问题与修复索引.md",
+      "mf2s2-mcp/pr/05-补充信息.md",
+      "mf2s2-mcp/pr/06-需求关系图.md",
+      "mf2s2-mcp/pr/说明.md"
+    ],
+    "structured_source": "mf2s2-mcp/pr/知识库.json"
+  },
+  "requirements": [
+    {
+      "id": "需求-01",
+      "title": "建立 mf2s2 Python 项目骨架与 MCP 服务",
+      "project": "mf2s2-mcp",
+      "status": {
+        "bucket": "current",
+        "timeliness": "有效",
+        "implementation": "进行中"
+      },
+      "source": {
+        "index": "mf2s2-mcp/pr/01-当前有效需求索引.md",
+        "detail": "mf2s2-mcp/pr/需求/需求-01.md",
+        "structured": "mf2s2-mcp/pr/知识库.json"
+      },
+      "related_paths": [
+        "mf2s2-mcp/pr/需求/需求-01.md",
+        "mf2s2-mcp/pyproject.toml",
+        "mf2s2-mcp/src/mf2s2"
+      ],
+      "acceptance": [],
+      "summary": "搭建 Python 项目结构，提供 `mf2s2` CLI、FastMCP HTTP 服务和 API Key 鉴权。",
+      "first_proposed": null,
+      "last_confirmed": null,
+      "phase": "项目骨架与导入主链路",
+      "notes": "建立可运行的桥接项目基础骨架。"
+    },
+    {
+      "id": "需求-02",
+      "title": "定义基于 manifest 的导入导出主链路",
+      "project": "mf2s2-mcp",
+      "status": {
+        "bucket": "current",
+        "timeliness": "有效",
+        "implementation": "进行中"
+      },
+      "source": {
+        "index": "mf2s2-mcp/pr/01-当前有效需求索引.md",
+        "detail": "mf2s2-mcp/pr/需求/需求-02.md",
+        "structured": "mf2s2-mcp/pr/知识库.json"
+      },
+      "related_paths": [
+        "mf2s2-mcp/pr/需求/需求-02.md"
+      ],
+      "acceptance": [
+        "11.0 两个项目的源代码中，我希望你能够自己去阅读他俩的源代码，然后搞清楚这俩文件的结构，最好是能够借鉴可用的代码。"
+      ],
+      "summary": "把导入导出收敛到 manifest.json / semantic_manifest.json / dbt 项目 ZIP 的组合输入上。",
+      "first_proposed": "2026-02-23",
+      "last_confirmed": "2026-03-04",
+      "phase": "项目骨架与导入主链路",
+      "notes": "统一输入契约，降低下游导入复杂度。"
+    },
+    {
+      "id": "需求-03",
+      "title": "强化 Supersonic 登录与预检链路",
+      "project": "mf2s2-mcp",
+      "status": {
+        "bucket": "current",
+        "timeliness": "有效",
+        "implementation": "进行中"
+      },
+      "source": {
+        "index": "mf2s2-mcp/pr/01-当前有效需求索引.md",
+        "detail": "mf2s2-mcp/pr/需求/需求-03.md",
+        "structured": "mf2s2-mcp/pr/知识库.json"
+      },
+      "related_paths": [
+        "mf2s2-mcp/pr/需求/需求-03.md"
+      ],
+      "acceptance": [
+        "我启动 mf2s2 后，在console中没有看到 是否成功登录到supersonic的 任何信息。",
+        "\") │ │ 577 │ │ _append_diag(diagnostics, \"阶段\", \"初始化 Supersonic 客户 │ │ ❱ 578 │ │ _, summary = _import_from_manifest_paths( │ │ 579 │ │ │ manifest_path, │ │ 580 │ │ │ semantic_manif…",
+        "\") │ │ 915 │ │ _emit_console_step(trace_label, \"S1 初始化 Supersonic 客 │ │ 916 │ │ _append_diag(diagnostics, \"阶段\", \"初始化 Supersonic 客户 │ │ ❱ 917 │ │ _, summary = _import_from_manifest…",
+        "02-27 15:48:13] [import_local] S3.2 分层检测已存在项目（strong/medium/weak） [2026-02-27 15:48:14] [import_local] S4 导入 Supersonic [02/27/26 15:50:42] Error calling tool 'import_local' ╭────…",
+        "\") │ │ 1048 │ │ _emit_console_step(trace_label, \"S1 初始化 Supersonic 客 │ │ 1049 │ │ _append_diag(diagnostics, \"阶段\", \"初始化 Supersonic 客户 │ │ ❱ 1050 │ │ _, summary = _import_from_manif…",
+        "\") │ │ 1499 │ │ _emit_console_step(trace_label, \"S1 初始化 Supersonic 客 │ │ 1500 │ │ _append_diag(diagnostics, \"阶段\", \"初始化 Supersonic 客户 │ │ ❱ 1501 │ │ _, summary = _import_from_manif…"
+      ],
+      "summary": "在启动和导入前验证 Supersonic 登录、Domain 接口和数据库接口访问。",
+      "first_proposed": "2026-02-27",
+      "last_confirmed": "2026-03-01",
+      "phase": "项目骨架与导入主链路",
+      "notes": "避免服务启动后才发现 Supersonic 不可用。"
+    },
+    {
+      "id": "需求-04",
+      "title": "完善 ZIP 解压、恢复快照与错误信息",
+      "project": "mf2s2-mcp",
+      "status": {
+        "bucket": "current",
+        "timeliness": "有效",
+        "implementation": "进行中"
+      },
+      "source": {
+        "index": "mf2s2-mcp/pr/01-当前有效需求索引.md",
+        "detail": "mf2s2-mcp/pr/需求/需求-04.md",
+        "structured": "mf2s2-mcp/pr/知识库.json"
+      },
+      "related_paths": [
+        "mf2s2-mcp/pr/需求/需求-04.md"
+      ],
+      "acceptance": [
+        "如确认保存，将会自动置为不可用状态。",
+        "我有点担心你写的代码对前端有太多的依赖，导致后续supersonic升级后，我们写的代码不可用；",
+        "“总销售金额”本身就已经是一个指标了，它实际的表达式是 sum(sales_amount)【要求你去semantic_manifest.json文件中确认一下】，生成的sql语句中再来了一次 SUM(总销售金额)【注意：指标表达式页面中只显示了sales_amount，这是因为在建模时度量已指定了聚合函数，在度量模式下，表达式无需再写聚合函数，如: 通过指…",
+        "我找到的不同的地方是：在后者的 ”按度量“ 列表中，度量名称 列 显示的是 只有字段名，并不符合 <模型名>_<字段名> 模式；",
+        "\") │ │ 1500 │ │ _emit_console_step(trace_label, \"S1 初始化 Supersonic 客 │ │ 1501 │ │ _append_diag(diagnostics, \"阶段\", \"初始化 Supersonic 客户 │ │ ❱ 1502 │ │ _, summary = _import_from_manif…",
+        "告警: 检测到 5 处名称包含 Supersonic 禁止字符（中英文括号），导入时将自动清洗显示名。",
+        "必须全部导入成功。"
+      ],
+      "summary": "让 ZIP 结构与解压逻辑严格对齐，并在失败时提供恢复快照与清晰错误。",
+      "first_proposed": "2026-02-21",
+      "last_confirmed": "2026-03-10",
+      "phase": "ZIP、manifest 与恢复策略",
+      "notes": "保证导入失败时可以回滚和定位。"
+    },
+    {
+      "id": "需求-05",
+      "title": "修复执行入口与虚拟环境迁移问题",
+      "project": "mf2s2-mcp",
+      "status": {
+        "bucket": "current",
+        "timeliness": "有效",
+        "implementation": "进行中"
+      },
+      "source": {
+        "index": "mf2s2-mcp/pr/01-当前有效需求索引.md",
+        "detail": "mf2s2-mcp/pr/需求/需求-05.md",
+        "structured": "mf2s2-mcp/pr/知识库.json"
+      },
+      "related_paths": [
+        "mf2s2-mcp/pr/需求/需求-05.md"
+      ],
+      "acceptance": [],
+      "summary": "修复 `mf2s2 serve` 在 launcher 指向旧虚拟环境时无法启动的问题。",
+      "first_proposed": "2026-02-21",
+      "last_confirmed": "2026-02-21",
+      "phase": "运行环境与依赖修复",
+      "notes": "保证 CLI 在真实部署环境中的可执行性。"
+    },
+    {
+      "id": "需求-06",
+      "title": "补齐依赖、类型与测试修复",
+      "project": "mf2s2-mcp",
+      "status": {
+        "bucket": "current",
+        "timeliness": "有效",
+        "implementation": "进行中"
+      },
+      "source": {
+        "index": "mf2s2-mcp/pr/01-当前有效需求索引.md",
+        "detail": "mf2s2-mcp/pr/需求/需求-06.md",
+        "structured": "mf2s2-mcp/pr/知识库.json"
+      },
+      "related_paths": [
+        "mf2s2-mcp/pr/需求/需求-06.md",
+        "mf2s2-mcp/pyproject.toml",
+        "mf2s2-mcp/tests"
+      ],
+      "acceptance": [],
+      "summary": "处理 `Crypto.Cipher`、pytest 失败、dbt 1.11 兼容等问题。",
+      "first_proposed": null,
+      "last_confirmed": null,
+      "phase": "运行环境与依赖修复",
+      "notes": "让项目具备最基本的运行与验证能力。"
+    }
+  ]
+}
