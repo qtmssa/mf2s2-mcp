@@ -2,7 +2,13 @@
 set -euo pipefail
 
 ROOT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+PREBUILD_SCRIPT="$ROOT_DIR/.symphony/pre-build-workspace.sh"
 cd "$ROOT_DIR"
+
+if [ -f "$PREBUILD_SCRIPT" ]; then
+  printf '[INFO] running repo prewarm command: %q\n' "bash $PREBUILD_SCRIPT"
+  bash "$PREBUILD_SCRIPT"
+fi
 
 CMD=(uv run --extra dev python -m pytest tests/test_config.py -q)
 
